@@ -2,7 +2,17 @@
 
 This record distinguishes implemented behavior, measured results and work that is
 still pending. It describes real changes; it is not reconstructed Git history.
-The first repository import will contain the current version in one snapshot.
+The initial repository import contains the application as a current snapshot;
+it does not reconstruct earlier Git history.
+
+## Repository import ? 1 October 2026
+
+The reviewed 49-file source snapshot was uploaded to the private repository
+[Shahraizaider/CyberSentinel](https://github.com/Shahraizaider/CyberSentinel).
+Commit: `5b11705dc2ffb09bafb6e522be2d93ce2f60001d`. The trained model, source,
+tests, provenance and deployment configuration are included; credentials,
+private scans and the local runtime are excluded. This makes the project
+reviewable in GitHub; it does not change model performance. Render is pending.
 
 ## v3 — 30 September 2026
 

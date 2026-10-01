@@ -58,8 +58,11 @@ automation now initializes after resetting its session, but no visual
 dashboard/device test has yet been completed. Docker is absent
 locally; no Linux image build or live Render verification is claimed.
 
-The Render connector's service tools are not exposed in this session. Although
-the user signed in and granted access, account-operation tools remain unavailable
-in this chat. Both Render and GitHub plugins are now confirmed installed. The
-browser fallback is waiting at GitHub sign-in. No service, repository upload or
-paid resource has been created.
+On 1 October 2026 the GitHub connector became available and the 49-file source
+snapshot, including the trained model, was committed to the private repository
+https://github.com/Shahraizaider/CyberSentinel. The import commit is
+`5b11705dc2ffb09bafb6e522be2d93ce2f60001d`. Source and folder structure were verified.
+The existing Render email/password account is now signed in. The next step is
+GitHub provider connection. Its connection button did not open through browser
+automation, so the user was asked to open that flow. No duplicate Render account,
+service or paid resource has been created.
