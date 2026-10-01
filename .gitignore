@@ -1,0 +1,11 @@
+.venv/
+.private/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.log
+artifacts/day-held-out/
+artifacts/baseline-*/
+artifacts/*verification.json
