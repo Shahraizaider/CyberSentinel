@@ -1,0 +1,53 @@
+# CyberSentinel: changes and evidence
+
+This record distinguishes implemented behavior, measured results and work that is
+still pending. It describes real changes; it is not reconstructed Git history.
+The first repository import will contain the current version in one snapshot.
+
+## v3 — 30 September 2026
+
+| Change | Problem and reason | Before -> after | Evidence and limits |
+|---|---|---|---|
+| CSV inference | A user should inspect a new flow file without fitting another model. | Labeled training upload -> separate label-optional inference, saved results, filters, explanations and exports. | Predictions match stored model outputs; labels are ignored; model remains unchanged. Uploaded traffic has no measured accuracy. |
+| PDF reports | Results should be shareable for review and presentation. | CSV/JSON only -> experiment and scan PDFs with charts, SHAP and explicit limitations. | PDF content/page tests and actual HTTPS downloads passed. |
+| Capture-day evaluation | Friday random-split scores do not test transfer to another capture day. | One Friday regression comparison -> separate model with fixed Mon/Tue/Fri training, Wed validation, Thu test. | 57,101 test records; 0/304 attacks detected, 130 false positives. This exposes a failure; it is not a detection improvement. |
+| Split overlap correction | Dtype differences and unused columns could hide equivalent inputs between days. | Hash raw numeric representations -> canonical numeric dtypes and retained model features. | Targeted regression test passed; corrected evaluation gives the same results. Thursday has now been inspected and is not a fresh tuning holdout. |
+| Hosted configuration | The laptop-bound app needs authentication and deployment configuration on a cloud host. | Local/tunnel service -> guarded hosted mode and prepared Docker/Render package. | Hosted boundary tests passed. Live Render deployment is still pending. |
+
+Verification: 24 Python tests and frontend syntax checks passed. Public HTTPS
+checks covered login, new CSV upload, history, SHAP, CSV/PDF downloads, evaluation,
+private-control denial and logout. Operational model: `20260929-171353`.
+Details: [V3-RESULTS.md](V3-RESULTS.md).
+
+## v2 — 29 September 2026
+
+- **Reason:** The dashboard should use the classifier selected on validation,
+  keep its explanations consistent, and reduce unsupported extra anomaly alerts.
+- **Change:** Validation-selected XGBoost and classifier-only policy; SHAP uses
+  the selected model and explains its correct output unit.
+- **Observed comparison:** On the same reused Friday test set, false positives
+  fell from 56 to 5 and missed attacks from 12 to 2. This is a regression comparison,
+  not an independent generalization result.
+- **Usability/access:** shared reversible reviews, mobile navigation, dark mode,
+  show-all flows and password-protected temporary phone access.
+- **Evidence:** 15 tests and public HTTP/HTTPS checks passed at that stage.
+  Details: [UPGRADE-RESULTS.md](UPGRADE-RESULTS.md).
+
+## Baseline — 29 September 2026
+
+Real CIC-IDS2017 Friday flows, four fitted models, separate train/validation/test
+partitions, per-flow Tree SHAP, recorded replay and metrics. See
+[EXPERIMENT-RESULTS.md](EXPERIMENT-RESULTS.md) for the baseline experiment.
+
+## How future changes will be reviewed
+
+1. Write the problem and expected benefit before editing.
+2. State the acceptance check and which data it uses.
+3. Make the smallest meaningful change; do not rename or reformat code just to
+   create visible activity.
+4. Record the actual result, including failures, tradeoffs and unverified claims.
+5. Make a descriptive Git commit and link its ID in the next change entry.
+   Never invent, backdate or split cosmetic edits to simulate progress.
+
+Future model improvements need a declared evaluation design. Do not tune on the
+already inspected Thursday results and then present them as a new independent test.

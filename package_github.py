@@ -1,0 +1,33 @@
+"""Prepare an allowlisted source snapshot for the user-authorized GitHub upload."""
+import hashlib
+import json
+from pathlib import Path
+import package_deploy
+
+ROOT=Path(__file__).resolve().parent
+DOCS=['README.md','CHANGELOG.md','GUIDE-ROMAN-URDU.md','V3-RESULTS.md',
+      'UPGRADE-RESULTS.md','EXPERIMENT-RESULTS.md','PROJECT_BRIEF.md']
+EXTRA=['launcher.py','evaluate_days.py','requirements.txt','requirements.lock.txt',
+       'package_deploy.py','package_github.py','START-CYBERSENTINEL.cmd',
+       'START-PHONE-ACCESS.cmd','TRAIN-MODELS.cmd']
+
+
+def build():
+    files=package_deploy.FILES+DOCS+EXTRA
+    for folder in ['templates','static','tests']:
+        files += [p.relative_to(ROOT).as_posix() for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+    private=json.loads((ROOT/'.private/access.json').read_text())
+    secrets=[private['password'].encode(),private['secret'].encode()]
+    target=ROOT.parent/'github-upload';target.mkdir(exist_ok=True)
+    manifest={}
+    for name in sorted(set(files)):
+        source=ROOT/name;data=source.read_bytes()
+        if any(secret in data for secret in secrets):raise ValueError('Credential found in '+name)
+        destination=target/name;destination.parent.mkdir(parents=True,exist_ok=True)
+        destination.write_bytes(data)
+        manifest[name]={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
+    (ROOT.parent/'deployment/GITHUB-MANIFEST.json').write_text(json.dumps(manifest,indent=2))
+    print(json.dumps({'directory':str(target),'files':len(manifest),'total_bytes':sum(x['bytes'] for x in manifest.values()),'credentials_included':False}))
+
+
+if __name__=='__main__':build()

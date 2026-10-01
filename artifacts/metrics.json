@@ -1,0 +1,434 @@
+{
+  "run_id": "20260929-171353",
+  "source": "CIC-IDS2017 \u00b7 Friday subset \u00b7 public Parquet mirror",
+  "files": [
+    "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv.parquet",
+    "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv.parquet",
+    "Friday-WorkingHours-Morning.pcap_ISCX.csv.parquet"
+  ],
+  "trained_at": "2026-09-29 17:13:53",
+  "seconds": 9.0,
+  "scanned_rows": 703245,
+  "sampled_rows": 30000,
+  "usable_rows": 29547,
+  "duplicates_or_conflicts_removed": 453,
+  "excluded_rare_classes": {},
+  "train_rows": 17728,
+  "validation_rows": 5909,
+  "test_rows": 5910,
+  "feature_count": 68,
+  "features": [
+    "Destination Port",
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Min",
+    "Fwd Packet Length Mean",
+    "Fwd Packet Length Std",
+    "Bwd Packet Length Max",
+    "Bwd Packet Length Min",
+    "Bwd Packet Length Mean",
+    "Bwd Packet Length Std",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow IAT Max",
+    "Flow IAT Min",
+    "Fwd IAT Total",
+    "Fwd IAT Mean",
+    "Fwd IAT Std",
+    "Fwd IAT Max",
+    "Fwd IAT Min",
+    "Bwd IAT Total",
+    "Bwd IAT Mean",
+    "Bwd IAT Std",
+    "Bwd IAT Max",
+    "Bwd IAT Min",
+    "Fwd PSH Flags",
+    "Fwd Header Length",
+    "Bwd Header Length",
+    "Fwd Packets/s",
+    "Bwd Packets/s",
+    "Min Packet Length",
+    "Max Packet Length",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "Packet Length Variance",
+    "FIN Flag Count",
+    "SYN Flag Count",
+    "RST Flag Count",
+    "PSH Flag Count",
+    "ACK Flag Count",
+    "URG Flag Count",
+    "ECE Flag Count",
+    "Down/Up Ratio",
+    "Average Packet Size",
+    "Avg Fwd Segment Size",
+    "Avg Bwd Segment Size",
+    "Fwd Header Length_duplicated_0",
+    "Subflow Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Subflow Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Init_Win_bytes_forward",
+    "Init_Win_bytes_backward",
+    "act_data_pkt_fwd",
+    "min_seg_size_forward",
+    "Active Mean",
+    "Active Std",
+    "Active Max",
+    "Active Min",
+    "Idle Mean",
+    "Idle Std",
+    "Idle Max",
+    "Idle Min"
+  ],
+  "labels": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "PortScan"
+  ],
+  "class_counts": {
+    "BENIGN": 17350,
+    "PortScan": 6589,
+    "DDoS": 5522,
+    "Bot": 86
+  },
+  "thresholds": {
+    "isolation": 0.6105585904267579,
+    "autoencoder": 2.0460952802485437,
+    "validation_percentile": 99
+  },
+  "models": {
+    "Random Forest": {
+      "accuracy": 0.9971235194585448,
+      "macro_f1": 0.9100172913525031,
+      "weighted_f1": 0.9970343009732814,
+      "report": {
+        "BENIGN": {
+          "precision": 0.996548748921484,
+          "recall": 0.9985590778097982,
+          "f1-score": 0.997552900532604,
+          "support": 3470.0
+        },
+        "Bot": {
+          "precision": 0.7142857142857143,
+          "recall": 0.5882352941176471,
+          "f1-score": 0.6451612903225806,
+          "support": 17.0
+        },
+        "DDoS": {
+          "precision": 0.9990925589836661,
+          "recall": 0.9963800904977376,
+          "f1-score": 0.9977344811961939,
+          "support": 1105.0
+        },
+        "PortScan": {
+          "precision": 1.0,
+          "recall": 0.9992412746585736,
+          "f1-score": 0.9996204933586338,
+          "support": 1318.0
+        },
+        "accuracy": 0.9971235194585448,
+        "macro avg": {
+          "precision": 0.9274817555477162,
+          "recall": 0.8956039342709392,
+          "f1-score": 0.9100172913525031,
+          "support": 5910.0
+        },
+        "weighted avg": {
+          "precision": 0.9969821139724802,
+          "recall": 0.9971235194585448,
+          "f1-score": 0.9970343009732814,
+          "support": 5910.0
+        }
+      },
+      "confusion": [
+        [
+          3465,
+          4,
+          1,
+          0
+        ],
+        [
+          7,
+          10,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          1101,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1317
+        ]
+      ],
+      "precision": 0.9979449239621866,
+      "recall": 0.9950819672131147,
+      "f1": 0.9965113892879129,
+      "false_alarm_rate": 0.001440922190201729,
+      "tp": 2428,
+      "fp": 5,
+      "fn": 12,
+      "tn": 3465,
+      "seconds": 1.337146520614624,
+      "validation_macro_f1": 0.9200598219184142
+    },
+    "XGBoost": {
+      "accuracy": 0.9988155668358714,
+      "macro_f1": 0.9674883974728506,
+      "weighted_f1": 0.9988694726053851,
+      "report": {
+        "BENIGN": {
+          "precision": 0.9994231323911162,
+          "recall": 0.9985590778097982,
+          "f1-score": 0.9989909182643795,
+          "support": 3470.0
+        },
+        "Bot": {
+          "precision": 0.7727272727272727,
+          "recall": 1.0,
+          "f1-score": 0.8717948717948718,
+          "support": 17.0
+        },
+        "DDoS": {
+          "precision": 1.0,
+          "recall": 0.9990950226244344,
+          "f1-score": 0.9995473064735174,
+          "support": 1105.0
+        },
+        "PortScan": {
+          "precision": 1.0,
+          "recall": 0.9992412746585736,
+          "f1-score": 0.9996204933586338,
+          "support": 1318.0
+        },
+        "accuracy": 0.9988155668358714,
+        "macro avg": {
+          "precision": 0.9430376012795972,
+          "recall": 0.9992238437732016,
+          "f1-score": 0.9674883974728506,
+          "support": 5910.0
+        },
+        "weighted avg": {
+          "precision": 0.9990075521207338,
+          "recall": 0.9988155668358714,
+          "f1-score": 0.9988694726053851,
+          "support": 5910.0
+        }
+      },
+      "confusion": [
+        [
+          3465,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          17,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1104,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1317
+        ]
+      ],
+      "precision": 0.9979533360622186,
+      "recall": 0.9991803278688525,
+      "f1": 0.9985664550481261,
+      "false_alarm_rate": 0.001440922190201729,
+      "tp": 2438,
+      "fp": 5,
+      "fn": 2,
+      "tn": 3465,
+      "seconds": 1.8616907596588135,
+      "validation_macro_f1": 0.9520924353584481
+    },
+    "Isolation Forest": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_alarm_rate": 0.01239193083573487,
+      "tp": 0,
+      "fp": 43,
+      "fn": 2440,
+      "tn": 3427
+    },
+    "Autoencoder": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_alarm_rate": 0.008933717579250721,
+      "tp": 0,
+      "fp": 31,
+      "fn": 2440,
+      "tn": 3439
+    },
+    "Combined alerts": {
+      "precision": 0.9979533360622186,
+      "recall": 0.9991803278688525,
+      "f1": 0.9985664550481261,
+      "false_alarm_rate": 0.001440922190201729,
+      "tp": 2438,
+      "fp": 5,
+      "fn": 2,
+      "tn": 3465
+    }
+  },
+  "validation_winner": "XGBoost",
+  "alert_policy": {
+    "name": "Classifier only",
+    "validation": {
+      "Classifier only": {
+        "precision": 0.9967306906416019,
+        "recall": 1.0,
+        "f1": 0.9983626688497748,
+        "false_alarm_rate": 0.0023054755043227667,
+        "tp": 2439,
+        "fp": 8,
+        "fn": 0,
+        "tn": 3462
+      },
+      "Classifier + Isolation Forest": {
+        "precision": 0.9826752618855762,
+        "recall": 1.0,
+        "f1": 0.9912619386303596,
+        "false_alarm_rate": 0.01239193083573487,
+        "tp": 2439,
+        "fp": 43,
+        "fn": 0,
+        "tn": 3427
+      },
+      "Classifier + Autoencoder": {
+        "precision": 0.9826752618855762,
+        "recall": 1.0,
+        "f1": 0.9912619386303596,
+        "false_alarm_rate": 0.01239193083573487,
+        "tp": 2439,
+        "fp": 43,
+        "fn": 0,
+        "tn": 3427
+      },
+      "Classifier + both anomalies": {
+        "precision": 0.9740415335463258,
+        "recall": 1.0,
+        "f1": 0.9868500910378312,
+        "false_alarm_rate": 0.018731988472622477,
+        "tp": 2439,
+        "fp": 65,
+        "fn": 0,
+        "tn": 3405
+      }
+    },
+    "false_alarm_budget": 0.005,
+    "use_isolation": false,
+    "use_autoencoder": false
+  },
+  "operational_classifier": "XGBoost",
+  "importance": [
+    {
+      "feature": "Subflow Bwd Packets",
+      "value": 0.222673699259758
+    },
+    {
+      "feature": "Total Backward Packets",
+      "value": 0.1020689308643341
+    },
+    {
+      "feature": "Bwd Packet Length Std",
+      "value": 0.0664704367518425
+    },
+    {
+      "feature": "Avg Bwd Segment Size",
+      "value": 0.05146881565451622
+    },
+    {
+      "feature": "Bwd Packet Length Min",
+      "value": 0.044560544192790985
+    },
+    {
+      "feature": "Subflow Fwd Packets",
+      "value": 0.0445549450814724
+    },
+    {
+      "feature": "Fwd Packet Length Max",
+      "value": 0.04200855642557144
+    },
+    {
+      "feature": "Total Length of Fwd Packets",
+      "value": 0.041149869561195374
+    },
+    {
+      "feature": "URG Flag Count",
+      "value": 0.032734546810388565
+    },
+    {
+      "feature": "Destination Port",
+      "value": 0.030095277354121208
+    },
+    {
+      "feature": "ACK Flag Count",
+      "value": 0.029348274692893028
+    },
+    {
+      "feature": "SYN Flag Count",
+      "value": 0.02403094992041588
+    }
+  ],
+  "autoencoder": {
+    "layers": [
+      68,
+      32,
+      8,
+      32,
+      68
+    ],
+    "epochs": 12,
+    "loss": [
+      0.40317964993078104,
+      0.21972926249995986,
+      0.16033441979372037,
+      0.1267617472718937,
+      0.10457322637573181,
+      0.09182437716819593,
+      0.08289730656962421,
+      0.07574871136461832,
+      0.06940438389608325,
+      0.06369136779263054,
+      0.05864887670858365,
+      0.05385673336214141
+    ],
+    "warnings": []
+  },
+  "added_attack_detections": 0,
+  "added_false_alarms": 0,
+  "split": "60% train / 20% validation / 20% test; stratified random split after deduplication",
+  "evaluation_note": "The Friday test split was also inspected in the previous baseline. This is a regression comparison, not a fresh independent evaluation.",
+  "limitations": [
+    "Random row split shares capture conditions; not a day-held-out evaluation.",
+    "Uniform sampling can omit rare classes. Classes below 15 sampled rows are excluded and listed.",
+    "Sample benchmark scores do not establish real-world or zero-day detection.",
+    "Replay is recorded test rows in sample order, not live packets or original timing."
+  ]
+}

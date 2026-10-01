@@ -1,0 +1,34 @@
+"""Build a reviewed, credential-free source archive for Render."""
+import hashlib
+import json
+import zipfile
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parent
+FILES=['Dockerfile','.dockerignore','.gitignore','render.yaml','requirements.hosted.txt','DEPLOYMENT.md',
+       'app.py','access.py','engine.py','scan_api.py','scanner.py','reports.py','phone.py','connector_guard.py',
+       'artifacts/model.joblib','artifacts/metrics.json','artifacts/evaluation.json','provenance/source.json','provenance/fullweek-source.json']
+
+
+def build():
+    files=FILES+[str(p.relative_to(ROOT)).replace('\\','/') for folder in ['templates','static'] for p in (ROOT/folder).rglob('*') if p.is_file()]
+    for name in files:
+        if not (ROOT/name).is_file():raise FileNotFoundError(name)
+    private=json.loads((ROOT/'.private/access.json').read_text())
+    forbidden=[private['password'].encode(),private['secret'].encode()]
+    manifest={}
+    for name in files:
+        data=(ROOT/name).read_bytes()
+        if any(secret in data for secret in forbidden):raise ValueError('Credential in deployment file: '+name)
+        manifest[name]={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
+    target=ROOT.parent/'deployment';target.mkdir(exist_ok=True)
+    output=target/'cybersentinel-render.zip'
+    with zipfile.ZipFile(output,'w',compression=zipfile.ZIP_DEFLATED) as archive:
+        for name in files:archive.write(ROOT/name,name)
+        archive.writestr('PACKAGE-MANIFEST.json',json.dumps(manifest,indent=2))
+    (target/'PACKAGE-MANIFEST.json').write_text(json.dumps(manifest,indent=2))
+    print(json.dumps({'archive':str(output),'bytes':output.stat().st_size,'files':len(files),'credentials_included':False}))
+    return output
+
+
+if __name__=='__main__':build()

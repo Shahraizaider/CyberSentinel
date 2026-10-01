@@ -1,0 +1,29 @@
+{
+  "name": "CIC-IDS2017 / Friday subset",
+  "original": "https://www.unb.ca/cic/datasets/ids-2017.html",
+  "mirror": "https://huggingface.co/datasets/bvsam/cic-ids-2017",
+  "revision": "70bac6246d99cf046186a02e1cce6883e2ffe7ea",
+  "retrieved_at": "2026-09-28T21:08:20.959Z",
+  "note": "Third-party Parquet conversion. Not independently verified against original CSV bytes.",
+  "files": [
+    {
+      "name": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv.parquet",
+      "url": "https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/70bac6246d99cf046186a02e1cce6883e2ffe7ea/machine_learning/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv.parquet",
+      "sha256": "022ab31ab239f07e11a6458ee771eea0317a001d68398242cb36f5a4be66f972",
+      "rows": 225745
+    },
+    {
+      "name": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv.parquet",
+      "url": "https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/70bac6246d99cf046186a02e1cce6883e2ffe7ea/machine_learning/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv.parquet",
+      "sha256": "a49a5f5230ef15fbd60079a93db12c5a549913dfed66a142592c27c7264b08d7",
+      "rows": 286467
+    },
+    {
+      "name": "Friday-WorkingHours-Morning.pcap_ISCX.csv.parquet",
+      "url": "https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/70bac6246d99cf046186a02e1cce6883e2ffe7ea/machine_learning/Friday-WorkingHours-Morning.pcap_ISCX.csv.parquet",
+      "sha256": "e3cb0a243142fca1cfe0cd69437fa930a047f550c71353d34afbf618bd120427",
+      "rows": 191033
+    }
+  ],
+  "total_rows": 703245
+}

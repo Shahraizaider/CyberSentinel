@@ -1,0 +1,201 @@
+{
+  "evaluation_id": "20260930-001911",
+  "created_at": "2026-09-30 00:19:11",
+  "design": "Train: Monday, Tuesday, Friday. Validation: Wednesday. Test: Thursday (both captures). Days are disjoint; this is not a chronological split.",
+  "evaluation_note": "Thursday was excluded from fitting, preprocessing, threshold setting and classifier/policy selection. This rerun corrects overlap detection across numeric dtypes and retained features; the original day split, model settings and selection rules are unchanged. Thursday outcomes were already inspected, so this is not a fresh test.",
+  "source_revision": "70bac6246d99cf046186a02e1cce6883e2ffe7ea",
+  "dataset_rows": 2830743,
+  "files": {
+    "train": [
+      "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv.parquet",
+      "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv.parquet",
+      "Friday-WorkingHours-Morning.pcap_ISCX.csv.parquet",
+      "Monday-WorkingHours.pcap_ISCX.csv.parquet",
+      "Tuesday-WorkingHours.pcap_ISCX.csv.parquet"
+    ],
+    "validation": [
+      "Wednesday-workingHours.pcap_ISCX.csv.parquet"
+    ],
+    "test": [
+      "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv.parquet",
+      "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv.parquet"
+    ]
+  },
+  "scanned_rows": {
+    "train": 1679072,
+    "validation": 692703,
+    "test": 458968
+  },
+  "sample_limits": {
+    "train": 40000,
+    "validation": 20000,
+    "test": 60000
+  },
+  "train_rows": 39491,
+  "validation_rows": 18278,
+  "test_rows": 57101,
+  "removed_overlap_or_duplicates": {
+    "train": 509,
+    "validation": 1722,
+    "test": 2899
+  },
+  "training_labels": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "FTP-Patator",
+    "PortScan",
+    "SSH-Patator"
+  ],
+  "test_labels": [
+    "BENIGN",
+    "Infiltration",
+    "Web Attack \ufffd Brute Force",
+    "Web Attack \ufffd Sql Injection",
+    "Web Attack \ufffd XSS"
+  ],
+  "unseen_test_labels": [
+    "Infiltration",
+    "Web Attack \ufffd Brute Force",
+    "Web Attack \ufffd Sql Injection",
+    "Web Attack \ufffd XSS"
+  ],
+  "classifier": "Random Forest",
+  "alert_policy": {
+    "name": "Classifier only",
+    "validation": {
+      "Classifier only": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "false_alarm_rate": 0.00016016657323616562,
+        "tp": 0,
+        "fp": 2,
+        "fn": 5791,
+        "tn": 12485
+      },
+      "Classifier + Isolation Forest": {
+        "precision": 0.5134099616858238,
+        "recall": 0.023139354170264203,
+        "f1": 0.04428288169200264,
+        "false_alarm_rate": 0.010170577400496516,
+        "tp": 134,
+        "fp": 127,
+        "fn": 5657,
+        "tn": 12360
+      },
+      "Classifier + Autoencoder": {
+        "precision": 0.9715575620767495,
+        "recall": 0.7432222414090831,
+        "f1": 0.8421876528715391,
+        "false_alarm_rate": 0.010090494113878433,
+        "tp": 4304,
+        "fp": 126,
+        "fn": 1487,
+        "tn": 12361
+      },
+      "Classifier + both anomalies": {
+        "precision": 0.953611663353214,
+        "recall": 0.7454671041270937,
+        "f1": 0.8367900755960457,
+        "false_alarm_rate": 0.01681749018979739,
+        "tp": 4317,
+        "fp": 210,
+        "fn": 1474,
+        "tn": 12277
+      }
+    },
+    "false_alarm_budget": 0.005,
+    "use_isolation": false,
+    "use_autoencoder": false
+  },
+  "models": {
+    "Random Forest": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_alarm_rate": 0.0022888532845044634,
+      "tp": 0,
+      "fp": 130,
+      "fn": 304,
+      "tn": 56667
+    },
+    "XGBoost": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_alarm_rate": 0.12199588006408789,
+      "tp": 0,
+      "fp": 6929,
+      "fn": 304,
+      "tn": 49868
+    },
+    "Isolation Forest": {
+      "precision": 0.012704174228675136,
+      "recall": 0.023026315789473683,
+      "f1": 0.016374269005847954,
+      "false_alarm_rate": 0.009577970667464832,
+      "tp": 7,
+      "fp": 544,
+      "fn": 297,
+      "tn": 56253
+    },
+    "Autoencoder": {
+      "precision": 0.01263537906137184,
+      "recall": 0.023026315789473683,
+      "f1": 0.016317016317016316,
+      "false_alarm_rate": 0.009630790358645704,
+      "tp": 7,
+      "fp": 547,
+      "fn": 297,
+      "tn": 56250
+    },
+    "Selected alerts": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "false_alarm_rate": 0.0022888532845044634,
+      "tp": 0,
+      "fp": 130,
+      "fn": 304,
+      "tn": 56667
+    }
+  },
+  "per_class": {
+    "BENIGN": {
+      "support": 56797,
+      "alert_rate": 0.0022888532845044634,
+      "previously_seen_in_training": true
+    },
+    "Infiltration": {
+      "support": 9,
+      "alert_rate": 0.0,
+      "previously_seen_in_training": false
+    },
+    "Web Attack \ufffd Brute Force": {
+      "support": 196,
+      "alert_rate": 0.0,
+      "previously_seen_in_training": false
+    },
+    "Web Attack \ufffd Sql Injection": {
+      "support": 2,
+      "alert_rate": 0.0,
+      "previously_seen_in_training": false
+    },
+    "Web Attack \ufffd XSS": {
+      "support": 97,
+      "alert_rate": 0.0,
+      "previously_seen_in_training": false
+    }
+  },
+  "excluded_rare_training_classes": {},
+  "limitations": [
+    "All five days are represented, but model fitting/evaluation uses bounded uniform samples, not every row.",
+    "Attack categories vary by day. Unseen test categories measure transfer of binary alerting, not correct identification of novel attack names.",
+    "Rare classes have small support; their estimates are unstable. Classes below 15 training samples are excluded from fitting.",
+    "Wednesday validation itself contains categories absent from training. Validation F1 and anomaly policy reflect that distribution.",
+    "Feature-identical overlaps and conflicting duplicate rows are excluded from held-out partitions.",
+    "Same lab and dataset; an external-network evaluation is still needed. No claim of production or zero-day reliability.",
+    "The existing Friday dashboard model is unchanged; these results belong to a separately fitted evaluation model."
+  ]
+}

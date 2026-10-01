@@ -1,0 +1,12 @@
+flask>=3.1,<4
+numpy>=2.2,<3
+pandas>=2.2,<3
+scikit-learn>=1.6,<2
+xgboost>=3,<4
+shap>=0.47,<1
+pyarrow>=19,<24
+joblib>=1.4,<2
+threadpoolctl>=3.5,<4
+waitress>=3,<4
+qrcode>=8,<9
+reportlab>=4.5,<5

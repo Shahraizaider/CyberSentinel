@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: cybersentinel
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    autoDeployTrigger: off
+    envVars:
+      - key: CYBERSENTINEL_HOSTED
+        value: "1"
+      - key: CYBERSENTINEL_EPHEMERAL
+        value: "1"
+      - key: CYBERSENTINEL_SECRET
+        generateValue: true
+      - key: CYBERSENTINEL_PASSWORD
+        sync: false
