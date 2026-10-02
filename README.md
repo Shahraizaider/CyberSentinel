@@ -3,6 +3,8 @@
 For the reason, before/after behavior, test evidence and limitations of each
 meaningful change, read [CHANGELOG.md](CHANGELOG.md).
 
+For the instructor's refined plan, read [PROPOSAL-REFINED.md](docs/PROPOSAL-REFINED.md) and [PROJECT-MAP.md](docs/PROJECT-MAP.md). The proposal adds GridSearchCV tuning and a planned React + Vite frontend; these are proposed next steps, not completed results.
+
 A working local network-flow research application with Random Forest, XGBoost,
 Isolation Forest, a neural autoencoder, and per-record Tree SHAP explanations.
 The source project was imported from the user's **AI Project Ideas** ChatGPT chat.
