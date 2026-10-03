@@ -1,3 +1,12 @@
+FROM node:24-bookworm-slim AS frontend-build
+WORKDIR /frontend
+RUN npm install -g pnpm@11.25.0
+COPY frontend/package.json frontend/pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile --ignore-scripts
+COPY frontend/index.html frontend/vite.config.js ./
+COPY frontend/src/ src/
+RUN pnpm build
+
 FROM python:3.12-slim-bookworm
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
     OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 \
@@ -11,6 +20,7 @@ RUN pip install --no-cache-dir -r requirements.hosted.txt
 COPY app.py access.py engine.py scan_api.py scanner.py reports.py phone.py connector_guard.py ./
 COPY templates/ templates/
 COPY static/ static/
+COPY --from=frontend-build /static/react/ static/react/
 COPY artifacts/model.joblib artifacts/metrics.json artifacts/evaluation.json artifacts/
 COPY provenance/ provenance/
 RUN mkdir -p /var/data/cybersentinel

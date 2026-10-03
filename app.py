@@ -8,7 +8,7 @@ import secrets
 import os
 import threading
 from pathlib import Path
-from flask import Flask, jsonify, render_template, request, Response
+from flask import Flask, jsonify, render_template, request, Response, send_from_directory
 from werkzeug.exceptions import HTTPException
 from access import install, RemoteGateway, is_remote
 from scan_api import install as install_scans
@@ -41,7 +41,7 @@ def headers(response):
     response.headers['X-Content-Type-Options'] = 'nosniff'
     response.headers['Referrer-Policy'] = 'no-referrer'
     response.headers['Content-Security-Policy'] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; form-action 'self'; base-uri 'self'"
-    if request.path.startswith('/api/') or request.path in ('/','/login'):
+    if request.path.startswith('/api/') or request.path in ('/','/login','/react/'):
         response.headers['Cache-Control'] = 'no-store'
     return response
 
@@ -60,6 +60,13 @@ def handle_error(error):
 def index():
     return render_template('index.html',token=TOKEN,remote=is_remote(),hosted=HOSTED,
                            ephemeral=HOSTED and os.environ.get('CYBERSENTINEL_EPHEMERAL')=='1')
+
+
+@app.get('/react/')
+def react_overview():
+    if not (ROOT/'static/react/index.html').is_file():
+        return jsonify(error='The React frontend has not been built yet. Run pnpm build in frontend.'),503
+    return send_from_directory(ROOT/'static/react','index.html')
 
 
 @app.get('/api/status')

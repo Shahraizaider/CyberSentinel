@@ -5,11 +5,12 @@ from pathlib import Path
 import package_deploy
 
 ROOT=Path(__file__).resolve().parent
-DOCS=['README.md','CHANGELOG.md','GUIDE-ROMAN-URDU.md','V3-RESULTS.md',
+DOCS=['README.md','CHANGELOG.md','GUIDE-ROMAN-URDU.md','V3-RESULTS.md','docs/IMPLEMENTATION-STEP-01.md',
       'UPGRADE-RESULTS.md','EXPERIMENT-RESULTS.md','PROJECT_BRIEF.md']
-EXTRA=['launcher.py','evaluate_days.py','requirements.txt','requirements.lock.txt',
+EXTRA=['launcher.py','evaluate_days.py','requirements.txt','requirements.lock.txt','frontend/tests/api.test.js',
        'package_deploy.py','package_github.py','START-CYBERSENTINEL.cmd',
-       'START-PHONE-ACCESS.cmd','TRAIN-MODELS.cmd']
+       'START-PHONE-ACCESS.cmd','TRAIN-MODELS.cmd','docs/evidence/step-01-before.png',
+       'docs/evidence/step-01-react-desktop.png','docs/evidence/step-01-react-phone.png']
 
 
 def build():

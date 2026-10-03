@@ -13,6 +13,14 @@
 !templates/**
 !static/
 !static/**
+static/react/**
+!frontend/
+!frontend/package.json
+!frontend/pnpm-lock.yaml
+!frontend/index.html
+!frontend/vite.config.js
+!frontend/src/
+!frontend/src/**
 !artifacts/
 !artifacts/model.joblib
 !artifacts/metrics.json

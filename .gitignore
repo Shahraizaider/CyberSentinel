@@ -6,6 +6,10 @@
 __pycache__/
 *.pyc
 *.log
+frontend/node_modules/
+frontend/.pnpm-store/
+frontend/.vite/
+static/react/
 artifacts/day-held-out/
 artifacts/baseline-*/
 artifacts/*verification.json

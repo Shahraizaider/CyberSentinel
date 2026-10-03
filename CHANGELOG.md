@@ -5,6 +5,26 @@ still pending. It describes real changes; it is not reconstructed Git history.
 The initial repository import contains the application as a current snapshot;
 it does not reconstruct earlier Git history.
 
+## Step 1 React overview — 3 October 2026
+
+The instructor asked us to explore React or Next.js. We started with the model
+overview so the new frontend can be checked against the existing Flask data.
+
+- **Before:** the dashboard used page scripts and direct DOM updates.
+- **After:** `/react/` shows the saved run through React components, a shared API
+  client and a Vite build. The existing dashboard has a link to the new screen.
+- **Reason:** the next screens can reuse components and the same API handling.
+- **Checks:** the production build, six frontend tests and all 27 Python tests
+  passed. Browser checks covered desktop, phone width, empty data, an expired
+  session, a service error and retry. The displayed run and selected-model recall
+  matched the API. The browser reported no page errors.
+- **Limit:** this is an interface change, not a new model experiment. The current
+  saved model and its scores are unchanged. The Docker build was updated but has
+  not been run locally because Docker is unavailable.
+
+See the [step review and screenshots](docs/IMPLEMENTATION-STEP-01.md). CSV upload
+is the next small React step; GridSearchCV will follow as separate research work.
+
 ## Repository import ? 1 October 2026
 
 The reviewed 49-file source snapshot was uploaded to the private repository

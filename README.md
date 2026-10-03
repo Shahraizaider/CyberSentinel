@@ -1,9 +1,11 @@
 # CyberSentinel
 
+**Latest implementation: Step 1 React overview.** Open `http://127.0.0.1:8765/react/` after building the frontend. The [step review](docs/IMPLEMENTATION-STEP-01.md) explains the change, test results and screenshots of the existing and React screens.
+
 For the reason, before/after behavior, test evidence and limitations of each
 meaningful change, read [CHANGELOG.md](CHANGELOG.md).
 
-For the instructor's refined plan, read [PROPOSAL-REFINED.md](docs/PROPOSAL-REFINED.md) and [PROJECT-MAP.md](docs/PROJECT-MAP.md). The proposal adds GridSearchCV tuning and a planned React + Vite frontend; these are proposed next steps, not completed results.
+The instructor's refined plan is in [PROPOSAL-REFINED.md](docs/PROPOSAL-REFINED.md) and [PROJECT-MAP.md](docs/PROJECT-MAP.md). The first React + Vite overview is now implemented. CSV migration and GridSearchCV remain planned next steps.
 
 A working local network-flow research application with Random Forest, XGBoost,
 Isolation Forest, a neural autoencoder, and per-record Tree SHAP explanations.

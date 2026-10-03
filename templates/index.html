@@ -26,7 +26,7 @@
   <main>
     <header class="topbar"><div><span class="crumb">Workspace</span><span class="crumb-slash">/</span><span id="breadcrumb">Overview</span></div><div class="header-right"><span class="local-chip"><i></i> {{ 'REMOTE' if remote else 'LOCAL' }}</span><button id="theme-toggle" class="icon-button" aria-label="Switch color theme">◐</button>{% if remote %}<button id="sign-out" class="button secondary small">Sign out</button>{% else %}<button class="button secondary small" data-view="phone">Open on phone ↗</button>{% endif %}</div></header>
     <div class="main-content">
-      <div class="page-title"><div><div class="eyebrow">YOUR NETWORK, UNDERSTOOD</div><h1 id="page-title">Security overview</h1><p id="page-description">A clearer view of recorded traffic and the signals that matter.</p></div><a class="button secondary" href="/api/export/report" id="export-report">↓ PDF report</a></div>
+      <div class="page-title"><div><div class="eyebrow">YOUR NETWORK, UNDERSTOOD</div><h1 id="page-title">Security overview</h1><p id="page-description">A clearer view of recorded traffic and the signals that matter.</p></div><div><a class="button secondary" href="/react/">React overview ↗</a> <a class="button secondary" href="/api/export/report" id="export-report">↓ PDF report</a></div></div>
       <div id="status-banner" class="notice" role="status">Connecting to the local model service…</div>
       <div id="empty-state" class="panel empty-state" hidden><span class="big-icon">⌘</span><h2>Your research workspace is ready</h2><p>Train the four models to begin exploring network flows.</p><button class="button primary" data-view="training">Open training lab →</button></div>
       <section id="view-overview" class="view">
