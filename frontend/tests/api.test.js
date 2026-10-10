@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { getJson, getOverview } from '../src/api.js';
+import { createScan, getJson, getOverview, getScanResults, validateScanFile } from '../src/api.js';
 
 const response = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
@@ -28,4 +28,64 @@ test('HTML returned in place of the API is rejected', async () => {
 });
 test('JSON service errors retain their message', async () => {
   await assert.rejects(getJson('/api/status', { fetcher: async () => response({ error: 'Model unavailable' }, 409) }), /Model unavailable/);
+});
+
+test('upload fetches the current session token and sends the file with browser multipart headers', async () => {
+  const file = new File(['Feature\n1'], 'traffic.CSV', { type: 'text/csv' });
+  const calls = [];
+  const result = await createScan(file, { fetcher: async (path, options) => {
+    calls.push(path);
+    assert.equal(options.credentials, 'same-origin');
+    if (path === '/api/session') return response({ csrf_token: 'current-token' });
+    assert.equal(options.method, 'POST');
+    assert.equal(options.headers['X-Session-Token'], 'current-token');
+    assert.equal(options.headers['Content-Type'], undefined);
+    assert.equal(options.body.get('file').name, file.name);
+    assert.equal(await options.body.get('file').text(), await file.text());
+    return response({ summary: { id: 'scan-1' } }, 201);
+  } });
+  assert.deepEqual(calls, ['/api/session', '/api/scans']);
+  assert.equal(result.summary.id, 'scan-1');
+});
+
+test('bad files are rejected before fetching or posting', async () => {
+  let calls = 0;
+  const options = { fetcher: async () => { calls++; return response({}); } };
+  await assert.rejects(createScan(new File(['1'], 'traffic.txt'), options), /Choose a CSV/);
+  await assert.rejects(createScan(new File([], 'empty.csv'), options), /empty/);
+  assert.throws(() => validateScanFile({ name: 'large.csv', size: 10 * 1024 * 1024 + 1 }), /10 MB/);
+  assert.equal(calls, 0);
+});
+
+test('expired or missing session tokens cannot start an upload', async () => {
+  const file = new File(['1'], 'traffic.csv');
+  for (const [body, status, expected] of [[{}, 200, 403], [{}, 401, 401]]) {
+    const paths = [];
+    await assert.rejects(createScan(file, { fetcher: async path => { paths.push(path); return response(body, status); } }), error => error.status === expected);
+    assert.deepEqual(paths, ['/api/session']);
+  }
+});
+
+test('busy and validation responses preserve status and message without retrying the upload', async () => {
+  const file = new File(['1'], 'traffic.csv');
+  for (const status of [400, 403, 409, 413, 429]) {
+    let posts = 0;
+    await assert.rejects(createScan(file, { fetcher: async path => {
+      if (path === '/api/session') return response({ csrf_token: 'token' });
+      posts++; return response({ error: `Upload failed ${status}` }, status);
+    } }), error => error.status === status && error.message === `Upload failed ${status}`);
+    assert.equal(posts, 1);
+  }
+});
+
+test('result queries encode search/filter and retain server-clamped page metadata', async () => {
+  const result = await getScanResults('scan-id', { page: 500, filter: 'alerts', query: 'SCAN-00001 & attack', fetcher: async path => {
+    const url = new URL(path, 'http://localhost');
+    assert.equal(url.searchParams.get('page'), '500');
+    assert.equal(url.searchParams.get('filter'), 'alerts');
+    assert.equal(url.searchParams.get('q'), 'SCAN-00001 & attack');
+    return response({ page: 2, page_size: 25, total: 60, records: [] });
+  } });
+  assert.equal(result.page, 2);
+  assert.equal(result.page_size, 25);
 });

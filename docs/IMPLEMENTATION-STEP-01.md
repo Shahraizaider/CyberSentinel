@@ -65,4 +65,6 @@ These screenshots were taken from the running local application on 3 October 202
 
 Move the CSV upload and results screen into React, using the existing scan API. GridSearchCV remains a separate research step; this commit does not tune or replace the saved model.
 
+Update, 10 October 2026: the CSV workflow is now implemented in [Step 2](IMPLEMENTATION-STEP-02.md). The verification above records the original Step 1 checks.
+
 We chose a component-based React app with a Vite build after reading the [React setup guide](https://react.dev/learn/build-a-react-app-from-scratch) and [Vite documentation](https://vite.dev/guide/).

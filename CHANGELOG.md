@@ -5,6 +5,27 @@ still pending. It describes real changes; it is not reconstructed Git history.
 The initial repository import contains the application as a current snapshot;
 it does not reconstruct earlier Git history.
 
+## Step 2 React CSV scans — 10 October 2026
+
+The React overview was useful, but uploading a CSV still opened the original
+dashboard. This step moves a second complete workflow into React.
+
+- **Before:** React showed the saved model overview; CSV upload and results used
+  the full dashboard.
+- **After:** `/react/#scan` uploads a flow CSV, reopens saved scans, searches and
+  filters predictions, pages through results and downloads CSV/PDF reports.
+- **Reason:** continue the instructor's React suggestion with a workflow that
+  uses reusable components and the shared API client.
+- **Checks:** the production build, 11 frontend tests and all 29 Python tests
+  passed. Edge browser checks covered a real CSV upload, paging, search, filters,
+  downloads, saved results, invalid columns, expired sessions and phone width.
+  The saved model's SHA256 was identical before and after the scan.
+- **Limit:** scanning already existed. This change brings it into React; it
+  does not add a new detection method or measured accuracy. Per-record SHAP
+  remains in the full dashboard. GridSearchCV is still planned.
+
+See the [step review and screenshots](docs/IMPLEMENTATION-STEP-02.md).
+
 ## Step 1 React overview — 3 October 2026
 
 The instructor asked us to explore React or Next.js. We started with the model

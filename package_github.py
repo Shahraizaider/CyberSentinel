@@ -6,17 +6,20 @@ import package_deploy
 
 ROOT=Path(__file__).resolve().parent
 DOCS=['README.md','CHANGELOG.md','GUIDE-ROMAN-URDU.md','V3-RESULTS.md','docs/IMPLEMENTATION-STEP-01.md',
+      'docs/IMPLEMENTATION-STEP-02.md','docs/PROPOSAL-REFINED.md','docs/PROJECT-MAP.md',
       'UPGRADE-RESULTS.md','EXPERIMENT-RESULTS.md','PROJECT_BRIEF.md']
 EXTRA=['launcher.py','evaluate_days.py','requirements.txt','requirements.lock.txt','frontend/tests/api.test.js',
        'package_deploy.py','package_github.py','START-CYBERSENTINEL.cmd',
        'START-PHONE-ACCESS.cmd','TRAIN-MODELS.cmd','docs/evidence/step-01-before.png',
-       'docs/evidence/step-01-react-desktop.png','docs/evidence/step-01-react-phone.png']
+       'docs/evidence/step-01-react-desktop.png','docs/evidence/step-01-react-phone.png',
+       'docs/evidence/step-02-existing-scan.png','docs/evidence/step-02-react-scan-desktop.png',
+       'docs/evidence/step-02-react-scan-phone.png']
 
 
 def build():
     files=package_deploy.FILES+DOCS+EXTRA
     for folder in ['templates','static','tests']:
-        files += [p.relative_to(ROOT).as_posix() for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+        files += [p.relative_to(ROOT).as_posix() for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts and not p.is_relative_to(ROOT/'static/react')]
     private=json.loads((ROOT/'.private/access.json').read_text())
     secrets=[private['password'].encode(),private['secret'].encode()]
     target=ROOT.parent/'github-upload';target.mkdir(exist_ok=True)

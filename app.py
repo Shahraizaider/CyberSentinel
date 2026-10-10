@@ -69,6 +69,13 @@ def react_overview():
     return send_from_directory(ROOT/'static/react','index.html')
 
 
+@app.get('/api/session')
+def session_context():
+    # The existing access boundary protects remote API requests; this response
+    # inherits no-store and supplies the same POST token as the legacy page.
+    return jsonify(csrf_token=TOKEN)
+
+
 @app.get('/api/status')
 def status():
     b = state['bundle']

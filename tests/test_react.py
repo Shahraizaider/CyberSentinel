@@ -40,6 +40,25 @@ class ReactRouteTests(unittest.TestCase):
         self.assertEqual(response.status_code, 503)
         self.assertIn('not been built', response.json['error'])
 
+    def test_session_bootstrap_is_not_cached_and_exposes_only_post_token(self):
+        response = self.client.get('/api/session')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json, {'csrf_token': service.TOKEN})
+        self.assertEqual(response.headers['Cache-Control'], 'no-store')
+        self.assertNotIn('Access-Control-Allow-Origin', response.headers)
+
+    def test_remote_session_token_requires_login_and_does_not_replace_post_guard(self):
+        self.client.environ_base['cybersentinel.remote'] = True
+        base = 'https://phone.trycloudflare.com'
+        response = self.client.get('/api/session', base_url=base)
+        self.assertEqual(response.status_code, 401)
+        self.assertNotIn('csrf_token', response.json)
+        with self.client.session_transaction(base_url=base) as session:
+            session['authenticated'] = True
+        response = self.client.get('/api/session', base_url=base)
+        self.assertEqual(response.json['csrf_token'], service.TOKEN)
+        self.assertEqual(self.client.post('/api/scans', base_url=base, headers={'X-Session-Token':'wrong'}).status_code, 403)
+
 
 if __name__ == '__main__':
     unittest.main()

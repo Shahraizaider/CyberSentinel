@@ -1,11 +1,11 @@
 # CyberSentinel
 
-**Latest implementation: Step 1 React overview.** Open `http://127.0.0.1:8765/react/` after building the frontend. The [step review](docs/IMPLEMENTATION-STEP-01.md) explains the change, test results and screenshots of the existing and React screens.
+**Latest implementation: Step 2 React CSV scans.** Open `http://127.0.0.1:8765/react/#scan` after building the frontend. The [step review](docs/IMPLEMENTATION-STEP-02.md) explains the change, test results and screenshots of the existing and React screens. The [first step](docs/IMPLEMENTATION-STEP-01.md) introduced the React model overview.
 
 For the reason, before/after behavior, test evidence and limitations of each
 meaningful change, read [CHANGELOG.md](CHANGELOG.md).
 
-The instructor's refined plan is in [PROPOSAL-REFINED.md](docs/PROPOSAL-REFINED.md) and [PROJECT-MAP.md](docs/PROJECT-MAP.md). The first React + Vite overview is now implemented. CSV migration and GridSearchCV remain planned next steps.
+The instructor's refined plan is in [PROPOSAL-REFINED.md](docs/PROPOSAL-REFINED.md) and [PROJECT-MAP.md](docs/PROJECT-MAP.md). The React + Vite workspace now has the model overview and CSV upload/results. Other dashboard screens and per-record SHAP still use the original frontend. GridSearchCV remains planned; the saved models have not been tuned in these frontend steps.
 
 A working local network-flow research application with Random Forest, XGBoost,
 Isolation Forest, a neural autoencoder, and per-record Tree SHAP explanations.
@@ -27,6 +27,10 @@ All project files, Python runtime, caches, models, uploads and datasets are unde
 HTTPS requests through Cloudflare to this laptop; it is not always-on cloud hosting.
 
 ## Use the dashboard
+
+The React workspace supports the overview and CSV workflow, including saved
+scans, search, filters, paging and CSV/PDF downloads. Open the full dashboard for
+the other features listed below, including individual SHAP explanations.
 
 1. **Overview:** start/pause/restart recorded test-flow replay, change replay speed,
    filter/search flows, page through records, and export the full test predictions.
@@ -146,8 +150,10 @@ $env:TMP = $env:TEMP
 ..\runtime\uv\uv.exe pip install --python .venv\Scripts\python.exe -r requirements.lock.txt
 ```
 
-The service binds to loopback only. POST requests require a per-process session
-token; uploads are CSV only, capped at 200 MB, stored under `..\data\uploads`.
+The local service binds to loopback only. POST requests require a per-process
+session token. Labeled training CSV uploads are capped at 200 MB and stored under
+`..\data\uploads`; inference scans are capped at 10 MB / 10,000 rows and their
+saved results are private under `.private/scans`.
 This is a local research server, not a hardened multi-user production deployment.
 
 Primary implementation references:

@@ -1,18 +1,19 @@
 import React, { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { getOverview } from './api.js';
+import ScanPage from './ScanPage.jsx';
 import './styles.css';
 
 const number = value => value == null ? '—' : Number(value).toLocaleString();
 const percent = value => Number.isFinite(value) ? `${(value * 100).toFixed(2)}%` : '—';
 
-function Navigation() {
+function Navigation({ view }) {
   return <aside className="sidebar">
     <a className="brand" href="/react/"><span className="brand-mark">C</span><span>CyberSentinel<small>NETWORK RESEARCH</small></span></a>
     <p className="nav-caption">WORKSPACE</p>
     <nav aria-label="Workspace">
-      <a className="active" aria-current="page" href="/react/">Overview</a>
-      <a href="/#scan">Scan CSV <span>↗</span></a>
+      <a className={view === 'overview' ? 'active' : ''} aria-current={view === 'overview' ? 'page' : undefined} href="#overview">Overview</a>
+      <a className={view === 'scan' ? 'active' : ''} aria-current={view === 'scan' ? 'page' : undefined} href="#scan">Scan CSV</a>
       <a href="/#models">Model comparison <span>↗</span></a>
       <a href="/#dataset">Dataset and evaluation <span>↗</span></a>
     </nav>
@@ -39,7 +40,7 @@ function ModelComparison({ models, selected }) {
   </section>;
 }
 
-function App() {
+function OverviewPage() {
   const [refresh, setRefresh] = useState(0);
   const [view, setView] = useState({ loading: true, status: null, summary: null, error: null });
   useEffect(() => {
@@ -51,9 +52,7 @@ function App() {
     return () => controller.abort();
   }, [refresh]);
   const { loading, error, status, summary } = view;
-  return <div className="app-shell"><Navigation /><main>
-    <header className="topbar"><span>Workspace / Overview</span><a href="/">Open full dashboard ↗</a></header>
-    <div className="content">
+  return <>
       <div className="page-heading"><div><p className="eyebrow">RESEARCH WORKSPACE</p><h1>Model overview</h1><p>Inspect the current saved model and its evaluation record.</p></div>
         <button onClick={() => setRefresh(value => value + 1)} disabled={loading}>{loading ? 'Loading…' : 'Refresh data'}</button>
       </div>
@@ -78,7 +77,20 @@ function App() {
           <div><dt>Alert policy</dt><dd>{summary.alert_policy?.name || 'Not recorded'}</dd></div>
         </dl><p className="notice">{summary.evaluation_note || 'Historical benchmark results describe this experiment, not live network protection.'}</p></section>
       </>}
-    </div>
+  </>;
+}
+
+function App() {
+  const readView = () => window.location.hash === '#scan' ? 'scan' : 'overview';
+  const [view, setView] = useState(readView);
+  useEffect(() => {
+    const changed = () => setView(readView());
+    window.addEventListener('hashchange', changed);
+    return () => window.removeEventListener('hashchange', changed);
+  }, []);
+  return <div className="app-shell"><Navigation view={view} /><main>
+    <header className="topbar"><span>Workspace / {view === 'scan' ? 'Scan CSV' : 'Overview'}</span><a href="/">Open full dashboard ↗</a></header>
+    <div className="content">{view === 'scan' ? <ScanPage /> : <OverviewPage />}</div>
   </main></div>;
 }
 

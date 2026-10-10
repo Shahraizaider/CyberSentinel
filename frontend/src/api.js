@@ -6,8 +6,8 @@ export class ApiError extends Error {
   }
 }
 
-export async function getJson(path, { signal, fetcher = fetch } = {}) {
-  const response = await fetcher(path, { signal, credentials: 'same-origin', headers: { Accept: 'application/json' } });
+async function requestJson(path, { signal, fetcher = fetch, headers, ...request } = {}) {
+  const response = await fetcher(path, { ...request, signal, credentials: 'same-origin', headers: { Accept: 'application/json', ...headers } });
   if (response.status === 401) throw new ApiError('Your session has expired. Sign in to continue.', 401);
   if (!response.headers.get('content-type')?.includes('application/json')) {
     throw new ApiError('The service returned an unexpected response. Try refreshing.', response.status);
@@ -17,6 +17,10 @@ export async function getJson(path, { signal, fetcher = fetch } = {}) {
   return body;
 }
 
+export function getJson(path, options) {
+  return requestJson(path, options);
+}
+
 export async function getOverview(options) {
   const status = await getJson('/api/status', options);
   if (!status.ready) return { status, summary: null };
@@ -24,4 +28,25 @@ export async function getOverview(options) {
   // Never present a mixture of two training runs as one snapshot.
   if (summary.run_id !== status.run_id) throw new ApiError('The model changed while loading. Refresh to load the new run.', 409);
   return { status, summary };
+}
+
+export function validateScanFile(file) {
+  if (!file || !file.name?.toLowerCase().endsWith('.csv')) throw new ApiError('Choose a CSV file containing flow features.', 400);
+  if (!file.size) throw new ApiError('The CSV is empty. Choose a file with at least one record.', 400);
+  if (file.size > 10 * 1024 * 1024) throw new ApiError('Choose a CSV of 10 MB or smaller.', 400);
+}
+
+export async function createScan(file, options) {
+  validateScanFile(file);
+  // Fetch the current process token instead of storing one in the static build.
+  const session = await getJson('/api/session', options);
+  if (typeof session.csrf_token !== 'string' || !session.csrf_token) throw new ApiError('Could not confirm this session. Reload the page before scanning.', 403);
+  const body = new FormData();
+  body.append('file', file);
+  return requestJson('/api/scans', { ...options, method: 'POST', headers: { 'X-Session-Token': session.csrf_token }, body });
+}
+
+export function getScanResults(id, { page = 0, filter = 'all', query = '', ...options } = {}) {
+  const params = new URLSearchParams({ page, filter, q: query });
+  return getJson(`/api/scans/${encodeURIComponent(id)}?${params}`, options);
 }
