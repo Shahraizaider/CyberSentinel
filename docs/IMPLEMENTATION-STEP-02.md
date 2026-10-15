@@ -97,3 +97,5 @@ screen was captured in the same build for comparison.
 Start GridSearchCV as a separate model experiment with a small declared search
 space and a training-only cross-validation design. The already inspected test
 results must not be used to select parameters or presented as a fresh holdout.
+
+Update, 15 October 2026: the first RF-only search is recorded in [Step 3](IMPLEMENTATION-STEP-03.md). XGBoost search and held-out comparison remain pending.

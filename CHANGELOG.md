@@ -5,6 +5,32 @@ still pending. It describes real changes; it is not reconstructed Git history.
 The initial repository import contains the application as a current snapshot;
 it does not reconstruct earlier Git history.
 
+## Step 3 Random Forest GridSearchCV — 15 October 2026
+
+The RF settings were previously fixed in the training code. This step adds a
+separate script that tests the proposal's eight RF combinations on three folds
+within the existing outer-training partition.
+
+- **Before:** RF settings were manually chosen, with no recorded CV grid.
+- **After:** all eight candidates have fold scores, macro-F1 variation, attack
+  recall, benign false-alarm rate and fit timing in a reproducible JSON report.
+- **Reason:** follow the instructor's GridSearchCV suggestion and make parameter
+  selection reviewable. Median imputation and variance selection fit inside each
+  fold's Pipeline.
+- **Result:** the existing RF configuration, 120 trees / depth 16 / leaf minimum
+  2, remained best at mean training CV macro-F1 0.926807. The gain over the same
+  baseline candidate was zero. This is not final-test accuracy.
+- **Checks:** eight new research tests and all 37 Python tests passed. The real
+  experiment completed 24 CV fits plus one outer-training refit. Source checksums
+  and exact saved partition indices matched. Model, metrics and prediction file
+  hashes were unchanged.
+- **Limit:** this is RF-only and uses the previously inspected Friday random-row
+  benchmark. No outer holdout was scored and no model was promoted. XGBoost
+  search and a declared held-out comparison remain later steps.
+
+See the [review](docs/IMPLEMENTATION-STEP-03.md) and
+[full candidate record](research/results/rf-gridsearch-2026-10-15-verified.json).
+
 ## Step 2 React CSV scans — 10 October 2026
 
 The React overview was useful, but uploading a CSV still opened the original
