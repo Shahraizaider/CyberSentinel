@@ -10,7 +10,7 @@ React at `/react/#scan`, using the existing Flask scanner and saved model.
 
 | Before | After | Reason |
 |---|---|---|
-| The React CSV link opened the full dashboard. | A React upload form runs a scan and displays its results in the same workspace. | A second useful workflow puts the instructor's frontend suggestion into practice. |
+| The React CSV link opened the full dashboard. | A React upload form runs a scan and displays its results in the same workspace. | Users can complete the upload workflow without switching interfaces. |
 | Saved scans were available only in the original interface. | Recent scans can be reopened, searched, filtered and paged through in React. | A user can return to an earlier result without uploading the file again. |
 | React only made read requests for the overview. | The shared API client obtains the current session token before uploading a CSV. | Uploads retain the existing login and POST protections. |
 
@@ -23,9 +23,9 @@ Scanning already existed before this step. The scan endpoints, prediction logic
 and saved models are preserved. The added `/api/session` route returns the current
 POST token through the existing access boundary with a no-store response.
 
-## How this follows the instructor's feedback
+## Development plan and current position
 
-| Earlier approach | Instructor's suggestion | Current position |
+| Earlier approach | Planned change | Current position |
 |---|---|---|
 | Plain HTML, CSS and JavaScript frontend | Explore React or Next.js | React with Vite now provides the overview and CSV workflow. Other screens remain in the original dashboard. |
 | Manually chosen model settings | Research GridSearchCV | Included in the refined plan; implementation and tuning are still pending. |

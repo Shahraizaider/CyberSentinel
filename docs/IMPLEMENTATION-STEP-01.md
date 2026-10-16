@@ -2,7 +2,7 @@
 
 3 October 2026
 
-The instructor asked us to explore React or Next.js instead of building the whole frontend with page scripts. This step starts that work with one screen: the model overview. It uses the existing Flask API and the current saved model.
+The frontend needs reusable components as more workflows are added. This step starts the React migration with one screen: the model overview. It uses the existing Flask API and the current saved model.
 
 ## What changed
 

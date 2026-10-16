@@ -5,6 +5,33 @@ still pending. It describes real changes; it is not reconstructed Git history.
 The initial repository import contains the application as a current snapshot;
 it does not reconstruct earlier Git history.
 
+## Step 4 XGBoost GridSearchCV — 16 October 2026
+
+The XGBoost settings still had no recorded parameter search. This step compares
+the eight planned combinations and the current settings on the same training
+folds used in the RF experiment.
+
+- **Before:** XGBoost parameters were fixed in the application training code.
+- **After:** a separate nine-candidate search records every fold's scores,
+  variation, timing and provenance. A cloneable estimator encodes labels and
+  recomputes balanced class weights inside each fit.
+- **Reason:** compare settings consistently without letting fold-held-out labels
+  set training weights. The current settings are an extra singleton candidate
+  because learning rate 0.09 and subsample 0.85 are outside the planned grid.
+- **Result:** current settings, depth 5 / learning rate 0.09 / subsample 0.85,
+  remained best at mean training CV macro-F1 0.947329. The best planned-grid
+  candidate scored 0.946262. No gain over the current-settings baseline was found.
+- **Checks:** all 48 Python tests passed, including 11 focused XGBoost tests.
+  The checked experiment completed 27 CV fits and one in-memory refit. Source
+  hashes, saved outer partitions and the RF splitter code/versions matched;
+  operational model, metrics and prediction hashes remained unchanged.
+- **Limit:** CV selection scores are not final-test accuracy. No outer validation
+  or test scoring, frontend change or model promotion was included.
+
+Progress notes now explain project needs and measured outcomes directly.
+See the [change review](docs/IMPLEMENTATION-STEP-04.md) and
+[full candidate record](research/results/xgb-gridsearch-2026-10-16-checked.json).
+
 ## Step 3 Random Forest GridSearchCV — 15 October 2026
 
 The RF settings were previously fixed in the training code. This step adds a
@@ -14,8 +41,8 @@ within the existing outer-training partition.
 - **Before:** RF settings were manually chosen, with no recorded CV grid.
 - **After:** all eight candidates have fold scores, macro-F1 variation, attack
   recall, benign false-alarm rate and fit timing in a reproducible JSON report.
-- **Reason:** follow the instructor's GridSearchCV suggestion and make parameter
-  selection reviewable. Median imputation and variance selection fit inside each
+- **Reason:** compare parameter choices through a recorded experiment. Median
+  imputation and variance selection fit inside each
   fold's Pipeline.
 - **Result:** the existing RF configuration, 120 trees / depth 16 / leaf minimum
   2, remained best at mean training CV macro-F1 0.926807. The gain over the same
@@ -40,8 +67,8 @@ dashboard. This step moves a second complete workflow into React.
   the full dashboard.
 - **After:** `/react/#scan` uploads a flow CSV, reopens saved scans, searches and
   filters predictions, pages through results and downloads CSV/PDF reports.
-- **Reason:** continue the instructor's React suggestion with a workflow that
-  uses reusable components and the shared API client.
+- **Reason:** bring the upload workflow into reusable React components with the
+  shared API client.
 - **Checks:** the production build, 11 frontend tests and all 29 Python tests
   passed. Edge browser checks covered a real CSV upload, paging, search, filters,
   downloads, saved results, invalid columns, expired sessions and phone width.
@@ -54,8 +81,8 @@ See the [step review and screenshots](docs/IMPLEMENTATION-STEP-02.md).
 
 ## Step 1 React overview — 3 October 2026
 
-The instructor asked us to explore React or Next.js. We started with the model
-overview so the new frontend can be checked against the existing Flask data.
+We started the React migration with the model overview so the new frontend could
+be checked against the existing Flask data before moving more workflows.
 
 - **Before:** the dashboard used page scripts and direct DOM updates.
 - **After:** `/react/` shows the saved run through React components, a shared API

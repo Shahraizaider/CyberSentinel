@@ -5,7 +5,7 @@
 **Instructor:** Mr Mehmood ul Haq  
 **Date:** 3 October 2026
 
-This map describes the proposed design following the instructor's feedback. It is a planning document, not evidence that the React migration or GridSearchCV experiments have been completed. See the [refined proposal](PROPOSAL-REFINED.md) for scope, evaluation and references.
+This map describes the proposed system design. It is a planning document, not evidence that the React migration or GridSearchCV experiments have been completed. See the [refined proposal](PROPOSAL-REFINED.md) for scope, evaluation and references.
 
 ## 1 System map
 
@@ -197,3 +197,4 @@ This is a proposed organisation, not an instruction to move all existing files i
 - The map shows both training and inference, with model identity carried into scans and explanations.
 - Progress records distinguish measured detection changes from interface improvements.
 - The proposal and map remain plans; no achieved accuracy or completed migration is claimed.
+

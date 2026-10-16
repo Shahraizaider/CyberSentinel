@@ -2,8 +2,7 @@
 
 15 October 2026
 
-The instructor asked us to research GridSearchCV. Until now, Random Forest used
-settings chosen directly in `engine.py`. This step adds a separate experiment
+Random Forest used settings chosen directly in `engine.py`. This step adds a separate experiment
 that compares the proposal's eight RF configurations and records how each one
 performs on the same training folds.
 
@@ -132,6 +131,8 @@ promotion must be reviewed separately. The Friday random-row benchmark has
 already been inspected, and its shared capture conditions do not establish
 unseen-day or live-network reliability. No outer holdout was scored here, and
 there is no new deployment accuracy claim.
+
+Update, 16 October 2026: the XGBoost search is recorded in [Step 4](IMPLEMENTATION-STEP-04.md). Validation comparison and model promotion remain later work.
 
 References checked for this implementation: [GridSearchCV](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GridSearchCV.html),
 [Pipeline and data leakage](https://scikit-learn.org/stable/common_pitfalls.html),

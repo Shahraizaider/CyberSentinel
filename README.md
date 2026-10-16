@@ -1,13 +1,13 @@
 # CyberSentinel
 
-**Latest implementation: Step 3 Random Forest GridSearchCV experiment.** The [review](docs/IMPLEMENTATION-STEP-03.md) and [recorded results](research/results/rf-gridsearch-2026-10-15-verified.json) show all eight candidates, three-fold training scores and timing. The existing RF settings remained best in this limited grid; the application's saved models were not replaced.
+**Latest implementation: Step 4 XGBoost GridSearchCV experiment.** The [review](docs/IMPLEMENTATION-STEP-04.md) and [recorded results](research/results/xgb-gridsearch-2026-10-16-checked.json) compare eight planned configurations with a separate current-settings baseline. Labels and class weights fit within each training fold. The existing settings remained best in this limited search; application models were not replaced. The earlier [RF experiment](docs/IMPLEMENTATION-STEP-03.md) remains available.
 
 The React workspace is at `http://127.0.0.1:8765/react/#scan` after building the frontend. [Step 2](docs/IMPLEMENTATION-STEP-02.md) covers CSV scanning and [Step 1](docs/IMPLEMENTATION-STEP-01.md) covers the model overview.
 
 For the reason, before/after behavior, test evidence and limitations of each
 meaningful change, read [CHANGELOG.md](CHANGELOG.md).
 
-The instructor's refined plan is in [PROPOSAL-REFINED.md](docs/PROPOSAL-REFINED.md) and [PROJECT-MAP.md](docs/PROJECT-MAP.md). The React + Vite workspace has the model overview and CSV upload/results. Other dashboard screens and per-record SHAP still use the original frontend. A separate training-only RF GridSearchCV experiment is now implemented. XGBoost search, held-out comparison and any model promotion remain pending.
+The refined project plan is in [PROPOSAL-REFINED.md](docs/PROPOSAL-REFINED.md) and [PROJECT-MAP.md](docs/PROJECT-MAP.md). The React + Vite workspace has the model overview and CSV upload/results. Other dashboard screens and per-record SHAP still use the original frontend. Separate training-only RF and XGBoost GridSearchCV experiments are implemented. A declared validation comparison and any model promotion remain later work.
 
 A working local network-flow research application with Random Forest, XGBoost,
 Isolation Forest, a neural autoencoder, and per-record Tree SHAP explanations.
@@ -145,13 +145,16 @@ three declared Friday Parquet files are available in `..\data`:
 
 ```powershell
 .\.venv\Scripts\python.exe -m research.rf_search --output research/results/rf-gridsearch-local.json
+.\.venv\Scripts\python.exe -m research.xgb_search --output research/results/xgb-gridsearch-local.json
 ```
 
 Choose a new output filename for each run. The script verifies source checksums
 and the saved split, fits only outer-training rows and writes JSON under
 `research/results`. It does not score the outer validation/test partitions or
-save a replacement application model. See [Step 3](docs/IMPLEMENTATION-STEP-03.md)
-for the protocol, results and limits.
+save a replacement application model. The XGBoost run also checks the saved RF
+protocol's code and library versions before reusing its folds. See
+[Step 3](docs/IMPLEMENTATION-STEP-03.md) and [Step 4](docs/IMPLEMENTATION-STEP-04.md)
+for the protocols, results and limits.
 
 To rebuild the environment, use the local uv runtime (do not overwrite a running
 environment). Set caches and temporary paths to D first:
