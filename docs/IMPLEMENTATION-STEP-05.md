@@ -115,6 +115,10 @@ and XGBoost 3.4.1, matching the earlier searches.
 
 ## Next small step
 
+Update, 23 October: the read-only React results screen is now implemented in
+[Step 6](IMPLEMENTATION-STEP-06.md), with desktop and phone screenshots. The
+following paragraph records the planned follow-up when this comparison ended.
+
 Show these recorded experiments in a read-only React results screen, with CV
 and validation results clearly labelled. That will make the comparison easier
 to inspect without opening JSON. Any future model or alert-policy change needs

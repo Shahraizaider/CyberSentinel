@@ -5,6 +5,31 @@ still pending. It describes real changes; it is not reconstructed Git history.
 The initial repository import contains the application as a current snapshot;
 it does not reconstruct earlier Git history.
 
+## Step 6 Experiment results in React — 23 October 2026
+
+The research reports were useful, but inspecting their candidate and class
+results still meant opening separate JSON files.
+
+- **Before:** React had an overview and CSV workflow; research results lived in
+  files and notes.
+- **After:** `/react/#experiments` has separate CV and validation views, all
+  candidate scores, a model selector, per-class metrics, confusion matrices and
+  original JSON downloads. Each report shows its date and reference run.
+- **Reason:** make the experiments inspectable while preserving the difference
+  between training selection, previously inspected validation and saved tests.
+- **Data handling:** a read-only API serves only three reviewed, hash-checked
+  reports. Missing reports remain explicit; a different active run is labelled.
+  Remote access still requires the existing login.
+- **Checks:** the production build, 14 frontend tests and all 67 Python tests
+  passed. Desktop and phone browser checks covered model switching, candidate
+  tables, downloads, missing reports, old runs, expired sessions and retry.
+  There were no browser exceptions, page-wide overflow or model changes.
+- **Limit:** this exposes existing measurements. No new training or evaluation
+  was performed. Docker inputs were updated, but image/deployment verification
+  remains pending.
+
+See the [change review and screenshots](docs/IMPLEMENTATION-STEP-06.md).
+
 ## Step 5 Frozen validation comparison — 23 October 2026
 
 The two parameter searches needed a common validation comparison with the

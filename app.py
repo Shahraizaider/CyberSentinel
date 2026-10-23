@@ -12,6 +12,7 @@ from flask import Flask, jsonify, render_template, request, Response, send_from_
 from werkzeug.exceptions import HTTPException
 from access import install, RemoteGateway, is_remote
 from scan_api import install as install_scans
+from experiments import install as install_experiments
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get('CYBERSENTINEL_DATA_DIR',str(ROOT.parent/'data')))
@@ -34,6 +35,7 @@ state_lock = threading.Lock()
 
 install(app,ROOT,state,TOKEN)
 install_scans(app,ROOT,state)
+install_experiments(app,ROOT,state)
 
 
 @app.after_request

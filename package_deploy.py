@@ -6,10 +6,12 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
 FILES=['Dockerfile','.dockerignore','.gitignore','render.yaml','requirements.hosted.txt','DEPLOYMENT.md',
-       'app.py','access.py','engine.py','scan_api.py','scanner.py','reports.py','phone.py','connector_guard.py',
+       'app.py','access.py','engine.py','scan_api.py','scanner.py','reports.py','phone.py','connector_guard.py','experiments.py',
+       'research/results/rf-gridsearch-2026-10-15-verified.json','research/results/xgb-gridsearch-2026-10-16-checked.json',
+       'research/results/validation-2026-10-23-checked.json',
        'artifacts/model.joblib','artifacts/metrics.json','artifacts/evaluation.json','provenance/source.json','provenance/fullweek-source.json',
        'frontend/package.json','frontend/pnpm-lock.yaml','frontend/index.html','frontend/vite.config.js',
-       'frontend/src/api.js','frontend/src/main.jsx','frontend/src/ScanPage.jsx','frontend/src/styles.css']
+       'frontend/src/api.js','frontend/src/main.jsx','frontend/src/ScanPage.jsx','frontend/src/ExperimentsPage.jsx','frontend/src/styles.css']
 
 
 def build():

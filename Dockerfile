@@ -17,12 +17,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
 WORKDIR /app
 COPY requirements.hosted.txt ./
 RUN pip install --no-cache-dir -r requirements.hosted.txt
-COPY app.py access.py engine.py scan_api.py scanner.py reports.py phone.py connector_guard.py ./
+COPY app.py access.py engine.py scan_api.py scanner.py reports.py phone.py connector_guard.py experiments.py ./
 COPY templates/ templates/
 COPY static/ static/
 COPY --from=frontend-build /static/react/ static/react/
 COPY artifacts/model.joblib artifacts/metrics.json artifacts/evaluation.json artifacts/
 COPY provenance/ provenance/
+COPY research/results/ research/results/
 RUN mkdir -p /var/data/cybersentinel
 EXPOSE 10000
 CMD ["python", "app.py"]

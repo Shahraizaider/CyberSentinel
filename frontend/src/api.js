@@ -21,6 +21,14 @@ export function getJson(path, options) {
   return requestJson(path, options);
 }
 
+export async function getExperiments(options) {
+  const data = await getJson('/api/experiments', options);
+  if (data?.schema_version !== 1 || !Array.isArray(data.experiments)) {
+    throw new ApiError('The experiment response is not supported. Refresh after updating the service.', 502);
+  }
+  return data;
+}
+
 export async function getOverview(options) {
   const status = await getJson('/api/status', options);
   if (!status.ready) return { status, summary: null };

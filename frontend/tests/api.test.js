@@ -1,8 +1,32 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createScan, getJson, getOverview, getScanResults, validateScanFile } from '../src/api.js';
+import { createScan, getExperiments, getJson, getOverview, getScanResults, validateScanFile } from '../src/api.js';
 
 const response = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+
+test('experiment history loads in one authenticated request without needing an active model', async () => {
+  const controller = new AbortController();
+  const data = await getExperiments({ signal: controller.signal, fetcher: async (path, options) => {
+    assert.equal(path, '/api/experiments');
+    assert.equal(options.credentials, 'same-origin');
+    assert.equal(options.signal, controller.signal);
+    assert.equal(options.method, undefined);
+    return response({ schema_version: 1, active_run_id: null, experiments: [{ id: 'validation', status: 'available' }] });
+  } });
+  assert.equal(data.active_run_id, null);
+  assert.equal(data.experiments[0].id, 'validation');
+});
+
+test('an incompatible experiment response fails visibly instead of supplying empty metrics', async () => {
+  for (const payload of [null, {}, { schema_version: 2, experiments: [] }, { schema_version: 1, experiments: {} }]) {
+    await assert.rejects(getExperiments({ fetcher: async () => response(payload) }), error => error.status === 502);
+  }
+});
+
+test('experiment authentication and service failures retain the actionable error', async () => {
+  await assert.rejects(getExperiments({ fetcher: async () => response({}, 401) }), error => error.status === 401);
+  await assert.rejects(getExperiments({ fetcher: async () => response({ error: 'Reports unavailable' }, 503) }), /Reports unavailable/);
+});
 
 test('an unloaded service does not request or fabricate model metrics', async () => {
   const paths = [];

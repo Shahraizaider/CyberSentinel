@@ -85,6 +85,31 @@ input[type=file] { display: block; width: 100%; margin: 8px 0 16px; font-size: 1
 .scan-status, .scan-errors { margin: 0 24px 16px; font-size: 13px; }
 .scan-errors:empty { display: none; }
 .scan-errors button { margin-top: 10px; }
+.experiment-context { margin-bottom: 22px; }
+.experiment-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+.experiment-tabs button { background: white; color: #476357; border: 1px solid #c9d8cf; font-size: 13px; }
+.experiment-tabs button[aria-pressed=true] { color: white; background: #1b6c55; border-color: #1b6c55; }
+.experiment-meta { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; font-size: 12px; color: #61746c; margin: 14px 0; }
+.experiment-meta code { overflow-wrap: anywhere; }
+.experiment-meta a { font-weight: 600; }
+.experiment-verdict { margin: 20px 0 0; padding: 16px; background: #edf4f0; border-left: 3px solid #43866d; border-radius: 0 7px 7px 0; font-size: 13px; line-height: 1.6; }
+.experiment-verdict p { margin: 6px 0 0; }
+.candidate-details summary { cursor: pointer; padding: 18px 24px; border-top: 1px solid #e6ede9; font-size: 13px; font-weight: 600; }
+.candidate-details > p { padding: 0 24px 16px; font-size: 13px; color: #61746c; }
+.experiment-model-control { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px; margin: 30px 0 20px; }
+.experiment-model-control p { color: #61746c; font-size: 13px; margin: 0; }
+.experiment-model-control select { display: block; margin-top: 8px; min-width: 180px; }
+.experiment-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.confusion-table { min-width: 565px; }
+.matrix-correct { background: #edf7f0; color: #246348; font-weight: 600; }
+.matrix-error { background: #fff0e4; color: #8b4427; font-weight: 700; }
+.minority-note { border-left: 3px solid #c9923e; margin: 18px 24px; padding: 8px 14px; background: #fff9f0; }
+.cv-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 40px; margin: 24px 0 18px; }
+.cv-summary span { font-size: 12px; color: #61746c; }
+.cv-summary strong { display: block; font-size: 32px; margin-top: 7px; }
+.cv-summary p { font-size: 13px; color: #61746c; }
+.parameter-line, .experiment-stage-note { font-size: 13px; color: #61746c; line-height: 1.7; }
+th.configuration { white-space: normal; min-width: 250px; max-width: 380px; font-size: 12px; line-height: 1.6; }
 @media (max-width: 1050px) { .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 700px) {
   .app-shell { display: block; }
@@ -97,6 +122,9 @@ input[type=file] { display: block; width: 100%; margin: 8px 0 16px; font-size: 1
   .content { padding: 22px 16px; }
   .page-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
   .metrics { gap: 10px; }
+  .experiment-metrics { grid-template-columns: 1fr; }
+  .experiment-meta { line-height: 1.7; }
+  .candidate-details summary { padding: 16px 18px; }
   .metric { padding: 16px 12px; }
   .metric strong { font-size: 22px; }
   .panel-heading, .provenance, .empty { padding: 18px; }

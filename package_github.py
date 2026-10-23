@@ -6,7 +6,7 @@ import package_deploy
 
 ROOT=Path(__file__).resolve().parent
 DOCS=['README.md','CHANGELOG.md','GUIDE-ROMAN-URDU.md','V3-RESULTS.md','docs/IMPLEMENTATION-STEP-01.md',
-      'docs/IMPLEMENTATION-STEP-02.md','docs/IMPLEMENTATION-STEP-03.md','docs/IMPLEMENTATION-STEP-04.md','docs/IMPLEMENTATION-STEP-05.md','docs/PROPOSAL-REFINED.md','docs/PROJECT-MAP.md',
+      'docs/IMPLEMENTATION-STEP-02.md','docs/IMPLEMENTATION-STEP-03.md','docs/IMPLEMENTATION-STEP-04.md','docs/IMPLEMENTATION-STEP-05.md','docs/IMPLEMENTATION-STEP-06.md','docs/PROPOSAL-REFINED.md','docs/PROJECT-MAP.md',
       'UPGRADE-RESULTS.md','EXPERIMENT-RESULTS.md','PROJECT_BRIEF.md']
 EXTRA=['launcher.py','evaluate_days.py','requirements.txt','requirements.lock.txt','frontend/tests/api.test.js',
        'research/__init__.py','research/rf_search.py','research/results/rf-gridsearch-2026-10-15-verified.json',
@@ -16,7 +16,8 @@ EXTRA=['launcher.py','evaluate_days.py','requirements.txt','requirements.lock.tx
        'START-PHONE-ACCESS.cmd','TRAIN-MODELS.cmd','docs/evidence/step-01-before.png',
        'docs/evidence/step-01-react-desktop.png','docs/evidence/step-01-react-phone.png',
        'docs/evidence/step-02-existing-scan.png','docs/evidence/step-02-react-scan-desktop.png',
-       'docs/evidence/step-02-react-scan-phone.png']
+       'docs/evidence/step-02-react-scan-phone.png','docs/evidence/step-06-experiments-validation-desktop.png',
+       'docs/evidence/step-06-experiments-validation-phone.png','docs/evidence/step-06-experiments-cv-desktop.png']
 
 
 def build():

@@ -9,6 +9,12 @@
 !reports.py
 !phone.py
 !connector_guard.py
+!experiments.py
+!research/
+!research/results/
+!research/results/rf-gridsearch-2026-10-15-verified.json
+!research/results/xgb-gridsearch-2026-10-16-checked.json
+!research/results/validation-2026-10-23-checked.json
 !templates/
 !templates/**
 !static/
