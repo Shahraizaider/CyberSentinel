@@ -5,6 +5,32 @@ still pending. It describes real changes; it is not reconstructed Git history.
 The initial repository import contains the application as a current snapshot;
 it does not reconstruct earlier Git history.
 
+## Step 7 Saved-record inspection in React — 23 October 2026
+
+CSV results showed a prediction and probability, but explaining an individual
+record still required the original dashboard.
+
+- **Before:** record IDs in the React results table were plain text.
+- **After:** selecting an ID opens its saved RF/XGBoost predictions and a Tree
+  SHAP explanation. Signed bars show the strongest contributions, and the total
+  includes the remaining features. Closing returns focus to the selected ID.
+- **Reason:** inspect why the model produced a prediction without leaving the
+  CSV workflow or treating its probability as measured accuracy.
+- **Correctness:** the explanation must match the scan, original record index,
+  record ID, model run, classifier and prediction. Search, filtering, paging and
+  scan changes clear the selection. Pending requests are cancelled on close or
+  selection changes. XGBoost raw scores and RF percentage-point contributions
+  keep their different units.
+- **Checks:** production build, 19 frontend tests and all 70 Python tests passed.
+  The in-app browser verified two different predictions, original record 27 on
+  page 2, search reset, close/focus behavior and the layout at 461 pixels wide.
+  No browser errors or page-wide overflow were observed.
+- **Limit:** the browser used existing recorded demo rows and the active
+  XGBoost model. RF formatting was checked by tests, not by changing the active
+  classifier. No new traffic, training, accuracy result or deployment.
+
+See the [change review and screenshots](docs/IMPLEMENTATION-STEP-07.md).
+
 ## Step 6 Experiment results in React — 23 October 2026
 
 The research reports were useful, but inspecting their candidate and class

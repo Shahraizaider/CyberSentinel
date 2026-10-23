@@ -1,8 +1,67 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createScan, getExperiments, getJson, getOverview, getScanResults, validateScanFile } from '../src/api.js';
+import { createScan, getExperiments, getJson, getOverview, getScanExplanation, getScanResults, validateScanFile } from '../src/api.js';
+import { contribution, modelOutput, rawValue } from '../src/explanation.js';
 
 const response = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+
+const selectedRow = { index: 26, id: 'SCAN-00027', prediction: 'Bot' };
+const selectedSummary = { run_id: 'run-a', classifier: 'XGBoost' };
+const explanation = { scan_id: 'scan-a', record_index: 26, record_id: 'SCAN-00027', run_id: 'run-a',
+  predicted_class: 'Bot', model: 'XGBoost', output_unit: 'raw model score', terms: [] };
+
+test('flow explanations use the original record index and forward cancellation without a POST', async () => {
+  const controller = new AbortController();
+  const result = await getScanExplanation('scan-a', selectedRow, selectedSummary, { signal: controller.signal, fetcher: async (path, options) => {
+    assert.equal(path, '/api/scans/scan-a/explain/26');
+    assert.equal(options.method, undefined);
+    assert.equal(options.signal, controller.signal);
+    assert.equal(options.credentials, 'same-origin');
+    return response(explanation);
+  } });
+  assert.equal(result.record_id, 'SCAN-00027');
+});
+
+test('mismatched scan record, run, prediction or model cannot become a displayed explanation', async () => {
+  for (const key of ['scan_id', 'record_index', 'record_id', 'run_id', 'predicted_class', 'model']) {
+    await assert.rejects(getScanExplanation('scan-a', selectedRow, selectedSummary, {
+      fetcher: async () => response({ ...explanation, [key]: 'wrong' }),
+    }), error => error.status === 409);
+  }
+});
+
+test('explanation errors preserve stale-run/auth status and invalid row indices do not fetch', async () => {
+  for (const status of [401, 409, 404, 503]) {
+    await assert.rejects(getScanExplanation('scan-a', selectedRow, selectedSummary, {
+      fetcher: async () => response({ error: 'Scan the CSV again.' }, status),
+    }), error => error.status === status);
+  }
+  let fetched = false;
+  for (const index of [-1, .5, '26']) {
+    await assert.rejects(getScanExplanation('scan-a', { ...selectedRow, index }, selectedSummary, {
+      fetcher: async () => { fetched = true; return response(explanation); },
+    }), error => error.status === 400);
+  }
+  assert.equal(fetched, false);
+});
+
+test('unsupported explanation units fail instead of labelling a raw score as probability', async () => {
+  await assert.rejects(getScanExplanation('scan-a', selectedRow, selectedSummary, {
+    fetcher: async () => response({ ...explanation, output_unit: 'accuracy' }),
+  }), error => error.status === 502);
+});
+
+test('SHAP formatting separates raw outputs, probability and percentage-point contributions', () => {
+  assert.equal(contribution(.25, 'raw model score'), '+0.250');
+  assert.equal(contribution(-.25, 'raw model score'), '-0.250');
+  assert.equal(contribution(.25, 'probability'), '+25.00 pp');
+  assert.equal(contribution(-.25, 'probability'), '-25.00 pp');
+  assert.equal(modelOutput(.25, 'probability'), '25.00%');
+  assert.equal(modelOutput(.25, 'raw model score'), '0.250');
+  assert.equal(rawValue(null), 'Missing (imputed)');
+  assert.equal(rawValue(0), '0');
+  assert.equal(contribution(NaN, 'raw model score'), '—');
+});
 
 test('experiment history loads in one authenticated request without needing an active model', async () => {
   const controller = new AbortController();

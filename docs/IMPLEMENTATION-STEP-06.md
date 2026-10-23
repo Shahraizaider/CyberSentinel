@@ -117,6 +117,6 @@ Open `http://127.0.0.1:8765/react/#experiments`. Use the stage buttons and model
 selector to compare the recorded results. Original research commands and their
 limits remain documented in Steps 3–5.
 
-The next React workflow is individual flow inspection with the existing SHAP
-explanation. That will need its own change and checks; this step stays focused
-on recorded experiments.
+The following [Step 7](IMPLEMENTATION-STEP-07.md) adds individual saved CSV
+record inspection with the existing SHAP explanation. Its behavior and checks
+are recorded separately from this experiment screen.

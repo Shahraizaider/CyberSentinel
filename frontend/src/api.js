@@ -58,3 +58,16 @@ export function getScanResults(id, { page = 0, filter = 'all', query = '', ...op
   const params = new URLSearchParams({ page, filter, q: query });
   return getJson(`/api/scans/${encodeURIComponent(id)}?${params}`, options);
 }
+
+export async function getScanExplanation(id, row, summary, options) {
+  if (!Number.isInteger(row.index) || row.index < 0) throw new ApiError('Choose a valid scan record.', 400);
+  const data = await getJson(`/api/scans/${encodeURIComponent(id)}/explain/${row.index}`, options);
+  if (data.scan_id !== id || data.record_index !== row.index || data.record_id !== row.id ||
+      data.run_id !== summary.run_id || data.predicted_class !== row.prediction || data.model !== summary.classifier) {
+    throw new ApiError('The explanation does not match this scan record and model. Reopen the scan and try again.', 409);
+  }
+  if (!['raw model score', 'probability'].includes(data.output_unit) || !Array.isArray(data.terms)) {
+    throw new ApiError('The explanation format is not supported. Refresh after updating the service.', 502);
+  }
+  return data;
+}

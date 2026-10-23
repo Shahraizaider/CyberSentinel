@@ -87,7 +87,9 @@ def install(app,root,state):
         import pandas as pd
         import scanner
         frame=pd.read_csv(directory()/(scan_id+'.csv'))
-        return jsonify(scanner.explain_scan(b,frame,result['records'],index))
+        explanation=scanner.explain_scan(b,frame,result['records'],index)
+        return jsonify(**explanation,scan_id=scan_id,record_index=index,
+                       record_id=result['records'][index]['id'],run_id=result['summary']['run_id'])
 
     @app.get('/api/scans/<scan_id>/export')
     def scan_export(scan_id):

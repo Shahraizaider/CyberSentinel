@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createScan, getJson, getScanResults, validateScanFile } from './api.js';
+import FlowDetail from './FlowDetail.jsx';
 
 const number = value => Number(value ?? 0).toLocaleString();
 const percent = value => Number.isFinite(value) ? `${(value * 100).toFixed(2)}%` : '—';
@@ -10,12 +11,15 @@ function ErrorNotice({ error }) {
 }
 
 function ScanResults({ id }) {
+  const [selected, setSelected] = useState(null);
+  const trigger = useRef(null);
   const [queryInput, setQueryInput] = useState('');
   const [params, setParams] = useState({ page: 0, filter: 'all', query: '' });
   const [refresh, setRefresh] = useState(0);
   const [view, setView] = useState({ loading: true, data: null, error: null });
   useEffect(() => {
     const controller = new AbortController();
+    setSelected(null);
     setView(old => ({ ...old, loading: true, error: null }));
     getScanResults(id, { ...params, signal: controller.signal })
       .then(data => { if (!controller.signal.aborted) setView({ loading: false, data, error: null }); })
@@ -25,7 +29,7 @@ function ScanResults({ id }) {
   const { data, loading, error } = view;
   const summary = data?.summary;
   const maxPage = data ? Math.max(1, Math.ceil(data.total / data.page_size)) : 1;
-  return <section className="panel scan-results" aria-labelledby="scan-results-title">
+  return <><section className="panel scan-results" aria-labelledby="scan-results-title">
     <div className="panel-heading scan-heading"><div><h2 id="scan-results-title">Scan results</h2>{summary && <p>{summary.filename} · {number(summary.rows)} records</p>}</div>
       <div className="action-links"><a href={`/api/scans/${id}/export`}>Download CSV</a><a href={`/api/scans/${id}/report`}>PDF report</a></div>
     </div>
@@ -44,14 +48,14 @@ function ScanResults({ id }) {
     {data && <><div className="table-scroll" aria-busy={loading}><table>
       <caption className="sr-only">Flow predictions for the selected saved scan. Model probability is not a measured accuracy.</caption>
       <thead><tr><th>Record</th><th>Prediction</th><th>Model probability</th><th>Status</th></tr></thead>
-      <tbody>{data.records.map(row => <tr key={row.id}><th scope="row">{row.id}</th><td>{row.prediction}</td><td>{percent(row.confidence)}</td><td><span className={`scan-badge ${row.status === 'Benign' ? 'benign' : 'alert'}`}>{row.status}</span></td></tr>)}
+      <tbody>{data.records.map(row => <tr key={row.id}><th scope="row"><button type="button" className="record-link" aria-label={`Inspect ${row.id}`} aria-pressed={selected?.id === row.id} disabled={loading} onClick={event => { trigger.current = event.currentTarget; setSelected(row); }}>{row.id}</button></th><td>{row.prediction}</td><td>{percent(row.confidence)}</td><td><span className={`scan-badge ${row.status === 'Benign' ? 'benign' : 'alert'}`}>{row.status}</span></td></tr>)}
         {!data.records.length && <tr><td colSpan="4">No records match this search and filter.</td></tr>}
       </tbody>
     </table></div><div className="scan-pagination"><span>{number(data.total)} matches · Page {data.page + 1} of {maxPage}</span><div>
       <button type="button" disabled={loading || data.page === 0} onClick={() => setParams(old => ({ ...old, page: data.page - 1 }))}>Previous</button>
       <button type="button" disabled={loading || data.page + 1 >= maxPage} onClick={() => setParams(old => ({ ...old, page: data.page + 1 }))}>Next</button>
-    </div></div><p className="table-note">Probability describes the predicted class. It is not proof of an attack. Downloads include the complete saved scan, regardless of the visible filter.</p></>}
-  </section>;
+    </div></div><p className="table-note">Select a record ID to inspect its prediction and SHAP explanation. Probability describes the predicted class; it is not proof of an attack. Downloads include the complete saved scan.</p></>}
+  </section>{selected && summary && <FlowDetail key={`${id}-${selected.index}`} scanId={id} row={selected} summary={summary} onClose={() => { setSelected(null); trigger.current?.focus(); }} />}</>;
 }
 
 export default function ScanPage() {

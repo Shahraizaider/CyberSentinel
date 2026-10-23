@@ -1,13 +1,15 @@
 # CyberSentinel
 
-**Latest implementation: Step 6 experiment results in React.** Open `http://127.0.0.1:8765/react/#experiments` to review recorded CV searches and validation results in separate views. Switch models to inspect per-class errors and confusion matrices, expand all candidate scores, or download the checked JSON reports. The [review and screenshots](docs/IMPLEMENTATION-STEP-06.md) explain the change. These are the existing [RF](docs/IMPLEMENTATION-STEP-03.md), [XGBoost](docs/IMPLEMENTATION-STEP-04.md) and [validation](docs/IMPLEMENTATION-STEP-05.md) results; this screen does not introduce new measurements or replace a model.
+**Latest implementation: Step 7 saved-record inspection in React.** Open `http://127.0.0.1:8765/react/#scan`, choose a saved scan and select a record ID. The inspector shows its saved predictions and Tree SHAP contributions, including their units and how they add up. It verifies the scan, record and model identity before displaying an explanation. See the [change review and screenshots](docs/IMPLEMENTATION-STEP-07.md).
+
+[Step 6](docs/IMPLEMENTATION-STEP-06.md) adds recorded CV and validation results at `/react/#experiments`: model switching, per-class errors, confusion matrices, all candidate scores and checked JSON downloads. Neither screen introduces new accuracy measurements or replaces a model.
 
 The React workspace is at `http://127.0.0.1:8765/react/#scan` after building the frontend. [Step 2](docs/IMPLEMENTATION-STEP-02.md) covers CSV scanning and [Step 1](docs/IMPLEMENTATION-STEP-01.md) covers the model overview.
 
 For the reason, before/after behavior, test evidence and limitations of each
 meaningful change, read [CHANGELOG.md](CHANGELOG.md).
 
-The refined project plan is in [PROPOSAL-REFINED.md](docs/PROPOSAL-REFINED.md) and [PROJECT-MAP.md](docs/PROJECT-MAP.md). The React + Vite workspace has the model overview, CSV upload/results and recorded experiment results. Other dashboard screens and per-record SHAP still use the original frontend. Separate training-only RF and XGBoost GridSearchCV experiments and a frozen validation comparison are implemented. These use the previously inspected benchmark, not a fresh independent evaluation, and no model has been promoted by these experiments.
+The refined project plan is in [PROPOSAL-REFINED.md](docs/PROPOSAL-REFINED.md) and [PROJECT-MAP.md](docs/PROJECT-MAP.md). The React + Vite workspace has the model overview, CSV upload/results, saved-scan SHAP inspection and recorded experiment results. Recorded test-flow replay, its richer inspector and other dashboard screens still use the original frontend. Separate training-only RF and XGBoost GridSearchCV experiments and a frozen validation comparison are implemented. These use the previously inspected benchmark, not a fresh independent evaluation, and no model has been promoted by these experiments.
 
 A working local network-flow research application with Random Forest, XGBoost,
 Isolation Forest, a neural autoencoder, and per-record Tree SHAP explanations.
@@ -31,8 +33,8 @@ HTTPS requests through Cloudflare to this laptop; it is not always-on cloud host
 ## Use the dashboard
 
 The React workspace supports the overview, recorded experiment results and CSV
-workflow, including saved scans, search, filters, paging and CSV/PDF downloads. Open the full dashboard for
-the other features listed below, including individual SHAP explanations.
+workflow, including saved scans, search, filters, paging, per-record SHAP and CSV/PDF downloads. Open the full dashboard for
+the other features listed below, including the recorded test-flow inspector.
 
 1. **Overview:** start/pause/restart recorded test-flow replay, change replay speed,
    filter/search flows, page through records, and export the full test predictions.

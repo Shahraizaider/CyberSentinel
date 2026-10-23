@@ -11,7 +11,8 @@ FILES=['Dockerfile','.dockerignore','.gitignore','render.yaml','requirements.hos
        'research/results/validation-2026-10-23-checked.json',
        'artifacts/model.joblib','artifacts/metrics.json','artifacts/evaluation.json','provenance/source.json','provenance/fullweek-source.json',
        'frontend/package.json','frontend/pnpm-lock.yaml','frontend/index.html','frontend/vite.config.js',
-       'frontend/src/api.js','frontend/src/main.jsx','frontend/src/ScanPage.jsx','frontend/src/ExperimentsPage.jsx','frontend/src/styles.css']
+       'frontend/src/api.js','frontend/src/main.jsx','frontend/src/ScanPage.jsx','frontend/src/ExperimentsPage.jsx',
+       'frontend/src/FlowDetail.jsx','frontend/src/explanation.js','frontend/src/styles.css']
 
 
 def build():
