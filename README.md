@@ -1,13 +1,13 @@
 # CyberSentinel
 
-**Latest implementation: Step 4 XGBoost GridSearchCV experiment.** The [review](docs/IMPLEMENTATION-STEP-04.md) and [recorded results](research/results/xgb-gridsearch-2026-10-16-checked.json) compare eight planned configurations with a separate current-settings baseline. Labels and class weights fit within each training fold. The existing settings remained best in this limited search; application models were not replaced. The earlier [RF experiment](docs/IMPLEMENTATION-STEP-03.md) remains available.
+**Latest implementation: Step 5 frozen validation comparison.** The [review](docs/IMPLEMENTATION-STEP-05.md), [declared plan](research/validation-plan.json) and [results](research/results/validation-2026-10-23-checked.json) compare the two recorded CV winners with the saved classifiers on 5,909 validation rows. Both refits reproduced their saved counterpart's predictions. XGBoost remains active; its eight false alarms were benign records labelled as Bot. No gain over the active model was found. Earlier [RF](docs/IMPLEMENTATION-STEP-03.md) and [XGBoost](docs/IMPLEMENTATION-STEP-04.md) searches remain available.
 
 The React workspace is at `http://127.0.0.1:8765/react/#scan` after building the frontend. [Step 2](docs/IMPLEMENTATION-STEP-02.md) covers CSV scanning and [Step 1](docs/IMPLEMENTATION-STEP-01.md) covers the model overview.
 
 For the reason, before/after behavior, test evidence and limitations of each
 meaningful change, read [CHANGELOG.md](CHANGELOG.md).
 
-The refined project plan is in [PROPOSAL-REFINED.md](docs/PROPOSAL-REFINED.md) and [PROJECT-MAP.md](docs/PROJECT-MAP.md). The React + Vite workspace has the model overview and CSV upload/results. Other dashboard screens and per-record SHAP still use the original frontend. Separate training-only RF and XGBoost GridSearchCV experiments are implemented. A declared validation comparison and any model promotion remain later work.
+The refined project plan is in [PROPOSAL-REFINED.md](docs/PROPOSAL-REFINED.md) and [PROJECT-MAP.md](docs/PROJECT-MAP.md). The React + Vite workspace has the model overview and CSV upload/results. Other dashboard screens and per-record SHAP still use the original frontend. Separate training-only RF and XGBoost GridSearchCV experiments and a frozen validation comparison are implemented. These use the previously inspected benchmark, not a fresh independent evaluation. Research results are not yet shown in React, and no model has been promoted by these experiments.
 
 A working local network-flow research application with Random Forest, XGBoost,
 Isolation Forest, a neural autoencoder, and per-record Tree SHAP explanations.
@@ -155,6 +155,18 @@ save a replacement application model. The XGBoost run also checks the saved RF
 protocol's code and library versions before reusing its folds. See
 [Step 3](docs/IMPLEMENTATION-STEP-03.md) and [Step 4](docs/IMPLEMENTATION-STEP-04.md)
 for the protocols, results and limits.
+
+To compare the frozen CV winners on the existing validation partition:
+
+```powershell
+.\.venv\Scripts\python.exe -m research.validation_compare --output research/results/validation-local.json
+```
+
+This separate command checks the [frozen plan](research/validation-plan.json),
+refits only on outer training and scores validation. It records per-class errors,
+compares predictions with the saved classifiers and applies the declared review
+rule. It does not score test rows or replace application models. See
+[Step 5](docs/IMPLEMENTATION-STEP-05.md) for the result and interpretation.
 
 To rebuild the environment, use the local uv runtime (do not overwrite a running
 environment). Set caches and temporary paths to D first:

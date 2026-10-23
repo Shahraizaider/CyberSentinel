@@ -5,6 +5,32 @@ still pending. It describes real changes; it is not reconstructed Git history.
 The initial repository import contains the application as a current snapshot;
 it does not reconstruct earlier Git history.
 
+## Step 5 Frozen validation comparison — 23 October 2026
+
+The two parameter searches needed a common validation comparison with the
+settings and decision rule fixed before scoring.
+
+- **Before:** separate CV winner records, with no command comparing their
+  refits against the saved classifiers on the validation partition.
+- **After:** a pinned plan and comparison command record per-class metrics,
+  confusion matrices, false alarms, missed attacks and prediction differences.
+- **Reason:** check whether the selected configurations change predictions,
+  and expose minority-class errors hidden by high overall accuracy.
+- **Result:** validation macro-F1 was 0.920060 for RF and 0.952092 for XGBoost.
+  Both refits exactly matched their saved counterpart. XGBoost produced eight
+  false alarms and zero missed attacks on this split; all eight errors labelled
+  benign records as Bot. Bot precision was 68% with only 17 true Bot records.
+  Neither candidate improved on the active classifier, so it stays in use.
+- **Checks:** 12 new tests and all 60 Python tests passed. Two real fits completed
+  in 25.336 seconds without captured warnings. Plan, source and dependency
+  checks passed; model, metrics and prediction hashes remained unchanged.
+- **Limit:** this is previously inspected validation data. No new test score,
+  unseen-network claim, anomaly-policy tuning, frontend change or model promotion.
+
+See the [review](docs/IMPLEMENTATION-STEP-05.md),
+[plan](research/validation-plan.json) and
+[recorded comparison](research/results/validation-2026-10-23-checked.json).
+
 ## Step 4 XGBoost GridSearchCV — 16 October 2026
 
 The XGBoost settings still had no recorded parameter search. This step compares

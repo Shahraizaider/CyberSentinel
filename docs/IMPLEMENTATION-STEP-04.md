@@ -128,6 +128,11 @@ and version mismatches stop the run rather than silently changing the comparison
 
 ## Next step
 
+Update, 23 October: the separately declared validation comparison is complete.
+See [Step 5](IMPLEMENTATION-STEP-05.md) for the frozen plan, per-class results and
+the decision to retain the current model. The paragraph below records the next
+step as it stood when this search was completed.
+
 Prepare a separate validation comparison with declared decisions before scoring.
 No application model promotion is implied by these CV results. The existing
 Friday benchmark and previously inspected capture-day results must not be

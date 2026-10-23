@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "declared_on": "2026-10-23",
+  "purpose": "Compare the two previously recorded CV winners on the existing validation split, with settings fixed before scoring.",
+  "reference_run_id": "20260929-171353",
+  "active_classifier": "XGBoost",
+  "candidate_order": [
+    "Random Forest",
+    "XGBoost"
+  ],
+  "versions": {
+    "python": "3.12.14",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "numpy": "2.5.3",
+    "pandas": "2.3.3"
+  },
+  "code_sha256": {
+    "engine.py": "415c0a158b11cd71ca6fec60f045b152e4032bef9048d4a611050eeb1733ae6d",
+    "research/rf_search.py": "e2d09c31e01788085dd17be9ef0341b97a196cb897cb7536812cea57d12803d7",
+    "research/xgb_search.py": "623c4548998b8ee17599d80c7abc7efd448deaf366c5ec14f7e042bb7047dfeb"
+  },
+  "operational_artifacts": {
+    "model.joblib": "d7002e99a03dee544df13b4e4f22e65a45952ff4a45fa0e6fafa6a90a1d09487",
+    "metrics.json": "4e3287602e7bcf2013d782393de0da2ece32bae46002f198e4075b5277aa62f3",
+    "predictions.csv": "214a420631fc26e518737cee092f006a2b1195b6a52e7289905d005c79fb96e0"
+  },
+  "candidates": {
+    "Random Forest": {
+      "report_path": "research/results/rf-gridsearch-2026-10-15-verified.json",
+      "report_sha256": "8505a442dfc595977897fcb6af5b94170ec0aae8d27b2251946caa95fdf14753",
+      "params": {
+        "rf__max_depth": 16,
+        "rf__min_samples_leaf": 2,
+        "rf__n_estimators": 120
+      },
+      "fixed_params": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced_subsample",
+        "criterion": "gini",
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "XGBoost": {
+      "report_path": "research/results/xgb-gridsearch-2026-10-16-checked.json",
+      "report_sha256": "fc9f66129268537a9effeb57ff03ca5ff4fc283b9a7db34e84fc6050614890c6",
+      "params": {
+        "xgb__learning_rate": 0.09,
+        "xgb__max_depth": 5,
+        "xgb__subsample": 0.85
+      },
+      "fixed_params": {
+        "colsample_bytree": 0.85,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "random_state": 42,
+        "tree_method": "hist"
+      }
+    }
+  },
+  "selection_rule": "strict_macro_f1_gain_no_extra_false_alarms_no_extra_missed_attacks",
+  "macro_f1_tolerance": 1e-12,
+  "selection_details": "Compare each refitted candidate with the saved active classifier on the same validation rows. Require macro-F1 gain greater than 1e-12, false-positive count no greater, and false-negative count no greater. Among eligible candidates choose maximum macro-F1; scores within 1e-12 tie, preferring the active family, then candidate_order. Any candidate is for later review only.",
+  "anomaly_policy": "excluded_from_comparison_keep_saved_policy",
+  "automatic_promotion": false,
+  "scope": "Two training-only refits and validation predictions. No hyperparameter search, threshold tuning, early stopping, test scoring or serialized model output.",
+  "interpretation": "Existing Friday validation was previously used for classifier and alert-policy selection. This is an exploratory regression comparison, not untouched holdout evidence."
+}

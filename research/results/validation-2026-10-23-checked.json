@@ -1,0 +1,599 @@
+{
+  "experiment": "Frozen Friday validation regression comparison",
+  "created_at_utc": "2026-10-23T10:55:47.018566+00:00",
+  "reference_run_id": "20260929-171353",
+  "versions": {
+    "python": "3.12.14",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "2.3.3",
+    "xgboost": "3.4.1"
+  },
+  "plan": {
+    "path": "research/validation-plan.json",
+    "sha256": "54293fd9c67ccaf25523d5b62ae473bf6c48ffb7886d325d667a24f6d49f695c"
+  },
+  "code_sha256": {
+    "engine.py": "415c0a158b11cd71ca6fec60f045b152e4032bef9048d4a611050eeb1733ae6d",
+    "research/rf_search.py": "e2d09c31e01788085dd17be9ef0341b97a196cb897cb7536812cea57d12803d7",
+    "research/xgb_search.py": "623c4548998b8ee17599d80c7abc7efd448deaf366c5ec14f7e042bb7047dfeb",
+    "research/validation_compare.py": "57716e6a2fb99812db1a92cd9471e6511a57a26d03bbf6f478483d2e32a77002"
+  },
+  "cv_references": {
+    "Random Forest": {
+      "report_path": "research/results/rf-gridsearch-2026-10-15-verified.json",
+      "report_sha256": "8505a442dfc595977897fcb6af5b94170ec0aae8d27b2251946caa95fdf14753",
+      "params": {
+        "rf__max_depth": 16,
+        "rf__min_samples_leaf": 2,
+        "rf__n_estimators": 120
+      },
+      "fixed_params": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced_subsample",
+        "criterion": "gini",
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    "XGBoost": {
+      "report_path": "research/results/xgb-gridsearch-2026-10-16-checked.json",
+      "report_sha256": "fc9f66129268537a9effeb57ff03ca5ff4fc283b9a7db34e84fc6050614890c6",
+      "params": {
+        "xgb__learning_rate": 0.09,
+        "xgb__max_depth": 5,
+        "xgb__subsample": 0.85
+      },
+      "fixed_params": {
+        "colsample_bytree": 0.85,
+        "n_estimators": 100,
+        "n_jobs": 1,
+        "random_state": 42,
+        "tree_method": "hist"
+      }
+    }
+  },
+  "source": {
+    "revision": "70bac6246d99cf046186a02e1cce6883e2ffe7ea",
+    "mirror": "https://huggingface.co/datasets/bvsam/cic-ids-2017",
+    "files": [
+      {
+        "name": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv.parquet",
+        "url": "https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/70bac6246d99cf046186a02e1cce6883e2ffe7ea/machine_learning/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv.parquet",
+        "sha256": "022ab31ab239f07e11a6458ee771eea0317a001d68398242cb36f5a4be66f972",
+        "rows": 225745
+      },
+      {
+        "name": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv.parquet",
+        "url": "https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/70bac6246d99cf046186a02e1cce6883e2ffe7ea/machine_learning/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv.parquet",
+        "sha256": "a49a5f5230ef15fbd60079a93db12c5a549913dfed66a142592c27c7264b08d7",
+        "rows": 286467
+      },
+      {
+        "name": "Friday-WorkingHours-Morning.pcap_ISCX.csv.parquet",
+        "url": "https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/70bac6246d99cf046186a02e1cce6883e2ffe7ea/machine_learning/Friday-WorkingHours-Morning.pcap_ISCX.csv.parquet",
+        "sha256": "e3cb0a243142fca1cfe0cd69437fa930a047f550c71353d34afbf618bd120427",
+        "rows": 191033
+      }
+    ],
+    "scanned_rows": 703245
+  },
+  "protocol": {
+    "sampled_rows": 30000,
+    "usable_rows": 29547,
+    "duplicates_or_conflicts_removed": 453,
+    "excluded_rare_classes": {},
+    "outer_rows": {
+      "train": 17728,
+      "validation": 5909,
+      "test": 5910
+    },
+    "class_counts": {
+      "BENIGN": 10410,
+      "Bot": 52,
+      "DDoS": 3313,
+      "PortScan": 3953
+    },
+    "cohort_class_counts": {
+      "BENIGN": 17350,
+      "Bot": 86,
+      "DDoS": 5522,
+      "PortScan": 6589
+    },
+    "raw_numeric_columns": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Total Backward Packets",
+      "Total Length of Fwd Packets",
+      "Total Length of Bwd Packets",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "Fwd IAT Total",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd IAT Max",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Bwd IAT Mean",
+      "Bwd IAT Std",
+      "Bwd IAT Max",
+      "Bwd IAT Min",
+      "Fwd PSH Flags",
+      "Bwd PSH Flags",
+      "Fwd URG Flags",
+      "Bwd URG Flags",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Min Packet Length",
+      "Max Packet Length",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "RST Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "CWE Flag Count",
+      "ECE Flag Count",
+      "Down/Up Ratio",
+      "Average Packet Size",
+      "Avg Fwd Segment Size",
+      "Avg Bwd Segment Size",
+      "Fwd Header Length_duplicated_0",
+      "Fwd Avg Bytes/Bulk",
+      "Fwd Avg Packets/Bulk",
+      "Fwd Avg Bulk Rate",
+      "Bwd Avg Bytes/Bulk",
+      "Bwd Avg Packets/Bulk",
+      "Bwd Avg Bulk Rate",
+      "Subflow Fwd Packets",
+      "Subflow Fwd Bytes",
+      "Subflow Bwd Packets",
+      "Subflow Bwd Bytes",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "act_data_pkt_fwd",
+      "min_seg_size_forward",
+      "Active Mean",
+      "Active Std",
+      "Active Max",
+      "Active Min",
+      "Idle Mean",
+      "Idle Std",
+      "Idle Max",
+      "Idle Min"
+    ],
+    "training_data_sha256": "410e8a29b45c4e95d1070f8dbd699276898aca657446e50ac81a4b1e47090dfe",
+    "outer_split_matches_saved_run": true,
+    "validation_class_counts": {
+      "BENIGN": 3470,
+      "Bot": 17,
+      "DDoS": 1104,
+      "PortScan": 1318
+    },
+    "validation_data_sha256": "fc30f72a2e64ab41b37491a2f691fb47ff11af27a680b01eaae46ef440afdb30",
+    "outer_validation_scored": true,
+    "outer_test_scored": false,
+    "fit_count": 2,
+    "workers": 1,
+    "thread_limit": 1,
+    "anomaly_policy": "excluded_from_comparison_keep_saved_policy",
+    "saved_alert_policy": {
+      "name": "Classifier only",
+      "use_isolation": false,
+      "use_autoencoder": false
+    },
+    "saved_thresholds": {
+      "isolation": 0.6105585904267579,
+      "autoencoder": 2.0460952802485437,
+      "validation_percentile": 99
+    }
+  },
+  "saved_classifiers": {
+    "Random Forest": {
+      "metrics": {
+        "accuracy": 0.9972922660348621,
+        "macro_f1": 0.9200598219184142,
+        "weighted_f1": 0.9973986314953169,
+        "per_class": {
+          "BENIGN": {
+            "precision": 0.9979815455594002,
+            "recall": 0.9974063400576368,
+            "f1-score": 0.997693859901989,
+            "support": 3470
+          },
+          "Bot": {
+            "precision": 0.6190476190476191,
+            "recall": 0.7647058823529411,
+            "f1-score": 0.6842105263157895,
+            "support": 17
+          },
+          "DDoS": {
+            "precision": 0.9990942028985508,
+            "recall": 0.9990942028985508,
+            "f1-score": 0.9990942028985508,
+            "support": 1104
+          },
+          "PortScan": {
+            "precision": 1.0,
+            "recall": 0.9984825493171472,
+            "f1-score": 0.9992406985573272,
+            "support": 1318
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "BENIGN",
+            "Bot",
+            "DDoS",
+            "PortScan"
+          ],
+          "rows": "actual",
+          "columns": "predicted",
+          "counts": [
+            [
+              3461,
+              8,
+              1,
+              0
+            ],
+            [
+              4,
+              13,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1103,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1316
+            ]
+          ]
+        },
+        "binary_alerts": {
+          "precision": 0.9963129864809505,
+          "recall": 0.997129971299713,
+          "f1": 0.9967213114754098,
+          "false_alarm_rate": 0.0025936599423631124,
+          "tp": 2432,
+          "fp": 9,
+          "fn": 7,
+          "tn": 3461
+        }
+      },
+      "prediction_sha256": "63bdeb868b40f0287b20fdf63f4bf384bc63c99d929de7cef8b3581c8628079f"
+    },
+    "XGBoost": {
+      "metrics": {
+        "accuracy": 0.998646133017431,
+        "macro_f1": 0.9520924353584481,
+        "weighted_f1": 0.9987742915027152,
+        "per_class": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9976945244956772,
+            "f1-score": 0.9988459319099827,
+            "support": 3470
+          },
+          "Bot": {
+            "precision": 0.68,
+            "recall": 1.0,
+            "f1-score": 0.8095238095238095,
+            "support": 17
+          },
+          "DDoS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1104
+          },
+          "PortScan": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1318
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "BENIGN",
+            "Bot",
+            "DDoS",
+            "PortScan"
+          ],
+          "rows": "actual",
+          "columns": "predicted",
+          "counts": [
+            [
+              3462,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              17,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1104,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1318
+            ]
+          ]
+        },
+        "binary_alerts": {
+          "precision": 0.9967306906416019,
+          "recall": 1.0,
+          "f1": 0.9983626688497748,
+          "false_alarm_rate": 0.0023054755043227667,
+          "tp": 2439,
+          "fp": 8,
+          "fn": 0,
+          "tn": 3462
+        }
+      },
+      "prediction_sha256": "70204ad1202b4acb24844d6e76c5b0d0ff4b79ff518be4031e8609fb6c8542f9"
+    }
+  },
+  "refitted_candidates": {
+    "Random Forest": {
+      "metrics": {
+        "accuracy": 0.9972922660348621,
+        "macro_f1": 0.9200598219184142,
+        "weighted_f1": 0.9973986314953169,
+        "per_class": {
+          "BENIGN": {
+            "precision": 0.9979815455594002,
+            "recall": 0.9974063400576368,
+            "f1-score": 0.997693859901989,
+            "support": 3470
+          },
+          "Bot": {
+            "precision": 0.6190476190476191,
+            "recall": 0.7647058823529411,
+            "f1-score": 0.6842105263157895,
+            "support": 17
+          },
+          "DDoS": {
+            "precision": 0.9990942028985508,
+            "recall": 0.9990942028985508,
+            "f1-score": 0.9990942028985508,
+            "support": 1104
+          },
+          "PortScan": {
+            "precision": 1.0,
+            "recall": 0.9984825493171472,
+            "f1-score": 0.9992406985573272,
+            "support": 1318
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "BENIGN",
+            "Bot",
+            "DDoS",
+            "PortScan"
+          ],
+          "rows": "actual",
+          "columns": "predicted",
+          "counts": [
+            [
+              3461,
+              8,
+              1,
+              0
+            ],
+            [
+              4,
+              13,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1103,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1316
+            ]
+          ]
+        },
+        "binary_alerts": {
+          "precision": 0.9963129864809505,
+          "recall": 0.997129971299713,
+          "f1": 0.9967213114754098,
+          "false_alarm_rate": 0.0025936599423631124,
+          "tp": 2432,
+          "fp": 9,
+          "fn": 7,
+          "tn": 3461
+        }
+      },
+      "prediction_sha256": "63bdeb868b40f0287b20fdf63f4bf384bc63c99d929de7cef8b3581c8628079f",
+      "fit_seconds": 6.484035999994376,
+      "validation_predict_seconds": 0.12317110000003595,
+      "feature_count": 68,
+      "prediction_disagreements_with_saved_same_family": 0,
+      "macro_f1_delta_from_saved_same_family": 0.0
+    },
+    "XGBoost": {
+      "metrics": {
+        "accuracy": 0.998646133017431,
+        "macro_f1": 0.9520924353584481,
+        "weighted_f1": 0.9987742915027152,
+        "per_class": {
+          "BENIGN": {
+            "precision": 1.0,
+            "recall": 0.9976945244956772,
+            "f1-score": 0.9988459319099827,
+            "support": 3470
+          },
+          "Bot": {
+            "precision": 0.68,
+            "recall": 1.0,
+            "f1-score": 0.8095238095238095,
+            "support": 17
+          },
+          "DDoS": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1104
+          },
+          "PortScan": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1318
+          }
+        },
+        "confusion_matrix": {
+          "labels": [
+            "BENIGN",
+            "Bot",
+            "DDoS",
+            "PortScan"
+          ],
+          "rows": "actual",
+          "columns": "predicted",
+          "counts": [
+            [
+              3462,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              17,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1104,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1318
+            ]
+          ]
+        },
+        "binary_alerts": {
+          "precision": 0.9967306906416019,
+          "recall": 1.0,
+          "f1": 0.9983626688497748,
+          "false_alarm_rate": 0.0023054755043227667,
+          "tp": 2439,
+          "fp": 8,
+          "fn": 0,
+          "tn": 3462
+        }
+      },
+      "prediction_sha256": "70204ad1202b4acb24844d6e76c5b0d0ff4b79ff518be4031e8609fb6c8542f9",
+      "fit_seconds": 6.51209679999738,
+      "validation_predict_seconds": 0.1300764000043273,
+      "feature_count": 68,
+      "prediction_disagreements_with_saved_same_family": 0,
+      "macro_f1_delta_from_saved_same_family": 0.0
+    }
+  },
+  "decision": {
+    "rule": "strict_macro_f1_gain_no_extra_false_alarms_no_extra_missed_attacks",
+    "reference": "saved XGBoost classifier only",
+    "checks": {
+      "Random Forest": {
+        "macro_f1_delta_from_active": -0.03203261344003394,
+        "strict_macro_f1_gain": false,
+        "no_extra_false_alarms": false,
+        "no_extra_missed_attacks": false,
+        "eligible_for_later_review": false
+      },
+      "XGBoost": {
+        "macro_f1_delta_from_active": 0.0,
+        "strict_macro_f1_gain": false,
+        "no_extra_false_alarms": true,
+        "no_extra_missed_attacks": true,
+        "eligible_for_later_review": false
+      }
+    },
+    "candidate_for_later_review": null,
+    "outcome": "retain_current_model",
+    "model_promoted": false
+  },
+  "warnings": [],
+  "seconds": 25.336,
+  "operational_artifacts": {
+    "before": {
+      "model.joblib": "d7002e99a03dee544df13b4e4f22e65a45952ff4a45fa0e6fafa6a90a1d09487",
+      "metrics.json": "4e3287602e7bcf2013d782393de0da2ece32bae46002f198e4075b5277aa62f3",
+      "predictions.csv": "214a420631fc26e518737cee092f006a2b1195b6a52e7289905d005c79fb96e0"
+    },
+    "after": {
+      "model.joblib": "d7002e99a03dee544df13b4e4f22e65a45952ff4a45fa0e6fafa6a90a1d09487",
+      "metrics.json": "4e3287602e7bcf2013d782393de0da2ece32bae46002f198e4075b5277aa62f3",
+      "predictions.csv": "214a420631fc26e518737cee092f006a2b1195b6a52e7289905d005c79fb96e0"
+    },
+    "unchanged": true
+  },
+  "limitations": [
+    "This validation split previously informed application model and alert-policy selection; it is regression evidence, not fresh independent evaluation.",
+    "Historical duplicate/conflict and rare-class cleanup preceded the outer partition; Friday rows share capture conditions.",
+    "Small minority-class support limits conclusions. No unseen-day or live-network reliability claim.",
+    "Only classifier predictions are compared. Isolation Forest, autoencoder and saved thresholds are neither fitted nor used to select a new alert policy.",
+    "Two frozen CV winners are refitted on outer training only. No further search, early stopping, test scoring or model promotion."
+  ]
+}
