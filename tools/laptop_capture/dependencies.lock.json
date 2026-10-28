@@ -1,0 +1,69 @@
+{
+  "upstream": "https://github.com/ahlashkari/CICFlowMeter",
+  "commit": "98a5ebad0df579cc8b43eedd3421b3ae87699901",
+  "source": [
+    {
+      "file": "java-src/cic/cs/unb/ca/jnetpcap/BasicFlow.java",
+      "sha256": "408feaefe77ef323c4279e68fbec30763cd9fc630aa75310ed1cf63e0cac0752",
+      "url": "https://raw.githubusercontent.com/ahlashkari/CICFlowMeter/98a5ebad0df579cc8b43eedd3421b3ae87699901/src/main/java/cic/cs/unb/ca/jnetpcap/BasicFlow.java"
+    },
+    {
+      "file": "java-src/cic/cs/unb/ca/jnetpcap/BasicPacketInfo.java",
+      "sha256": "7a5c07d4d8f802a0de590d823bba38e4583c91faea9085202a58b1e373805a42",
+      "url": "https://raw.githubusercontent.com/ahlashkari/CICFlowMeter/98a5ebad0df579cc8b43eedd3421b3ae87699901/src/main/java/cic/cs/unb/ca/jnetpcap/BasicPacketInfo.java"
+    },
+    {
+      "file": "java-src/cic/cs/unb/ca/jnetpcap/DateFormatter.java",
+      "sha256": "1b627017e434821178ecdee6cbb64e01e49ff2ec4173e2c0dea8b3507b33eb96",
+      "url": "https://raw.githubusercontent.com/ahlashkari/CICFlowMeter/98a5ebad0df579cc8b43eedd3421b3ae87699901/src/main/java/cic/cs/unb/ca/jnetpcap/DateFormatter.java"
+    },
+    {
+      "file": "java-src/cic/cs/unb/ca/jnetpcap/FlowFeature.java",
+      "sha256": "fadddf4ff18de8507b7dbf8f1c9a51df8d249cc3dd92b041d12d0d9115d59f8c",
+      "url": "https://raw.githubusercontent.com/ahlashkari/CICFlowMeter/98a5ebad0df579cc8b43eedd3421b3ae87699901/src/main/java/cic/cs/unb/ca/jnetpcap/FlowFeature.java"
+    },
+    {
+      "file": "java-src/cic/cs/unb/ca/jnetpcap/FlowGenerator.java",
+      "sha256": "c66cb2d4fd97b8f3d0dac74e116e0cf12fe7de99508350222b474d876237e05e",
+      "url": "https://raw.githubusercontent.com/ahlashkari/CICFlowMeter/98a5ebad0df579cc8b43eedd3421b3ae87699901/src/main/java/cic/cs/unb/ca/jnetpcap/FlowGenerator.java"
+    },
+    {
+      "file": "java-src/cic/cs/unb/ca/jnetpcap/IdGenerator.java",
+      "sha256": "9886a16ef4a676651dadd8c6d1843eab1f7f5e8ca30dae4ab36bf750b94f9b8c",
+      "url": "https://raw.githubusercontent.com/ahlashkari/CICFlowMeter/98a5ebad0df579cc8b43eedd3421b3ae87699901/src/main/java/cic/cs/unb/ca/jnetpcap/IdGenerator.java"
+    },
+    {
+      "file": "java-src/cic/cs/unb/ca/jnetpcap/worker/FlowGenListener.java",
+      "sha256": "075e3609435b80e1381ff5a055edaf96eca98f3ac54e80e752bedfe6177051f0",
+      "url": "https://raw.githubusercontent.com/ahlashkari/CICFlowMeter/98a5ebad0df579cc8b43eedd3421b3ae87699901/src/main/java/cic/cs/unb/ca/jnetpcap/worker/FlowGenListener.java"
+    }
+  ],
+  "libraries": [
+    {
+      "file": "commons-lang3-3.17.0.jar",
+      "sha256": "6ee731df5c8e5a2976a1ca023b6bb320ea8d3539fbe64c8a1d5cb765127c33b4",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.17.0/commons-lang3-3.17.0.jar"
+    },
+    {
+      "file": "commons-math3-3.6.1.jar",
+      "sha256": "1e56d7b058d28b65abd256b8458e3885b674c1d588fa43cd7d1cbb9c7ef2b308",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar"
+    },
+    {
+      "file": "slf4j-api-1.7.36.jar",
+      "sha256": "d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0",
+      "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar"
+    },
+    {
+      "file": "slf4j-nop-1.7.36.jar",
+      "sha256": "c214958b07816cb4412b30c7bdbd4308ffdc6ba2a83767b8f3a9229cbd9274d6",
+      "url": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-nop/1.7.36/slf4j-nop-1.7.36.jar"
+    }
+  ],
+  "scapy": "2.6.1",
+  "calculation_changes": "None. Only offline IP formatting, a line-separator utility and metadata input adapter are supplied.",
+  "license": {
+    "url": "https://raw.githubusercontent.com/ahlashkari/CICFlowMeter/98a5ebad0df579cc8b43eedd3421b3ae87699901/LICENSE.txt",
+    "sha256": "f60c54b998ca033fd2b85de91c7d84960536a1c077bc4b641132fe1afd3f9255"
+  }
+}

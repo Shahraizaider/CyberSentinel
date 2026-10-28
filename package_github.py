@@ -7,7 +7,9 @@ import package_deploy
 ROOT=Path(__file__).resolve().parent
 DOCS=['README.md','CHANGELOG.md','GUIDE-ROMAN-URDU.md','V3-RESULTS.md','docs/IMPLEMENTATION-STEP-01.md',
       'docs/IMPLEMENTATION-STEP-02.md','docs/IMPLEMENTATION-STEP-03.md','docs/IMPLEMENTATION-STEP-04.md','docs/IMPLEMENTATION-STEP-05.md','docs/IMPLEMENTATION-STEP-06.md','docs/IMPLEMENTATION-STEP-07.md','docs/PROPOSAL-REFINED.md','docs/PROJECT-MAP.md',
-      'UPGRADE-RESULTS.md','EXPERIMENT-RESULTS.md','PROJECT_BRIEF.md']
+      'UPGRADE-RESULTS.md','EXPERIMENT-RESULTS.md','PROJECT_BRIEF.md','docs/IMPLEMENTATION-STEP-08.md',
+      'docs/PROJECT-EXPLAINED-ROMAN-URDU.md','docs/PC-TRAFFIC-GUIDE-ROMAN-URDU.md',
+      'docs/PRESENTATION-GUIDE-ROMAN-URDU.md','docs/PROJECT-CROSSCHECK-2026-10-28.md']
 EXTRA=['launcher.py','evaluate_days.py','requirements.txt','requirements.lock.txt','frontend/tests/api.test.js',
        'research/__init__.py','research/rf_search.py','research/results/rf-gridsearch-2026-10-15-verified.json',
        'research/xgb_search.py','research/results/xgb-gridsearch-2026-10-16-checked.json',
@@ -18,7 +20,15 @@ EXTRA=['launcher.py','evaluate_days.py','requirements.txt','requirements.lock.tx
        'docs/evidence/step-02-existing-scan.png','docs/evidence/step-02-react-scan-desktop.png',
        'docs/evidence/step-02-react-scan-phone.png','docs/evidence/step-06-experiments-validation-desktop.png',
        'docs/evidence/step-06-experiments-validation-phone.png','docs/evidence/step-06-experiments-cv-desktop.png',
-       'docs/evidence/step-07-scan-detail-phone.png','docs/evidence/step-07-shap-phone.png']
+       'docs/evidence/step-07-scan-detail-phone.png','docs/evidence/step-07-shap-phone.png',
+       'START-LAPTOP-CAPTURE.cmd','FINISH-LAPTOP-CAPTURE.cmd','SETUP-LAPTOP-TOOLS.cmd',
+       'tools/Capture-LaptopTraffic.ps1','tools/laptop_capture/runtime.py',
+       'tools/laptop_capture/setup_capture.py','tools/laptop_capture/finish_capture.py',
+       'tools/laptop_capture/README.md','tools/laptop_capture/dependencies.lock.json',
+       'tools/laptop_capture/convert_capture.py','tools/laptop_capture/test_conversion.py',
+       'tools/laptop_capture/java/OfflineFlows.java',
+       'tools/laptop_capture/java/cic/cs/unb/ca/jnetpcap/Utils.java',
+       'tools/laptop_capture/java/org/jnetpcap/packet/format/FormatUtils.java']
 
 
 def build():

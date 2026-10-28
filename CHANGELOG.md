@@ -5,6 +5,33 @@ still pending. It describes real changes; it is not reconstructed Git history.
 The initial repository import contains the application as a current snapshot;
 it does not reconstruct earlier Git history.
 
+## Step 8 Local laptop traffic capture — 24 October 2026
+
+The CSV scanner accepted extracted flow features, but the project had no path
+from a short capture on the laptop to those features.
+
+- **Before:** trying local traffic required an external extraction workflow.
+- **After:** a timed Windows capture and offline converter produce the active
+  model's required columns. The existing local scan and saved explanation APIs
+  accept the output. Raw captures and packet metadata stay under `.private`.
+- **Reason:** test the complete capture-to-prediction path with ordinary laptop
+  traffic, while keeping extraction and prediction limits visible.
+- **Checks:** seven conversion/workflow tests passed, including a known two-packet flow
+  through the original Java calculations. A real local capture passed schema
+  validation, saved-scan creation and record-explanation identity checks. The
+  operational model hash is unchanged. The 28 October review also passed all 70
+  Python tests, 19 React tests, the production build and local HTTP/export checks.
+- **Limit:** IPv4 TCP/UDP only; unsupported packets and one-packet flows are
+  omitted. This capture has no attack labels. No detection-accuracy improvement
+  or confirmed attack is claimed. Installation on a second computer remains
+  unverified. Capture-to-CSV now runs automatically; app upload stays manual.
+
+The follow-up adds a dependency setup command, safe saved-adapter selection and
+a conversion retry command. It fixes an old Java 8 runtime being selected ahead
+of the JDK used to compile the bridge, and supplies project/PC/presentation guides.
+
+See the [change review](docs/IMPLEMENTATION-STEP-08.md).
+
 ## Step 7 Saved-record inspection in React — 23 October 2026
 
 CSV results showed a prediction and probability, but explaining an individual

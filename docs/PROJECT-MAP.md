@@ -7,6 +7,11 @@
 
 This map describes the proposed system design. It is a planning document, not evidence that the React migration or GridSearchCV experiments have been completed. See the [refined proposal](PROPOSAL-REFINED.md) for scope, evaluation and references.
 
+For the implemented system, read the [current architecture and explanation](PROJECT-EXPLAINED-ROMAN-URDU.md)
+and [cross-check report](PROJECT-CROSSCHECK-2026-10-28.md). This original proposal
+map is retained as a dated design record; its future-tense sections are not a
+current completion checklist.
+
 ## 1 System map
 
 ```mermaid

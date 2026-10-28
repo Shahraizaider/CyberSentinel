@@ -25,11 +25,14 @@ No paid resources are authorized by this package. Run only one replica with
 this SQLite/file-backed storage. Train on the laptop and publish a new artifact;
 server-side training and temporary-tunnel management are disabled when hosted.
 
-Source was uploaded on 1 October 2026 to the private repository
+Source was initially uploaded on 1 October 2026 to the private repository
 https://github.com/Shahraizaider/CyberSentinel (initial source commit
 `5b11705dc2ffb09bafb6e522be2d93ce2f60001d`). The source snapshot contains 49
-allowlisted files, including the trained model. The existing Render email/password account is signed in. Deployment is pending
-GitHub provider connection in Render; no live service is claimed.
+allowlisted files, including the trained model; later commits add the React and
+research work. During the 28–29 October cross-check, the existing Render account
+was signed in and its GitHub connection successfully listed this repository.
+The free Docker service configuration is being prepared; no live service is
+claimed until build and HTTPS verification are recorded here.
 
 Deployment sequence:
 

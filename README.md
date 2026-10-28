@@ -1,6 +1,13 @@
 # CyberSentinel
 
-**Latest implementation: Step 7 saved-record inspection in React.** Open `http://127.0.0.1:8765/react/#scan`, choose a saved scan and select a record ID. The inspector shows its saved predictions and Tree SHAP contributions, including their units and how they add up. It verifies the scan, record and model identity before displaying an explanation. See the [change review and screenshots](docs/IMPLEMENTATION-STEP-07.md).
+**Start here:** [Project explained in Roman Urdu](docs/PROJECT-EXPLAINED-ROMAN-URDU.md)
+· [PC traffic guide](docs/PC-TRAFFIC-GUIDE-ROMAN-URDU.md)
+· [Presentation and viva](docs/PRESENTATION-GUIDE-ROMAN-URDU.md)
+· [Cross-check evidence](docs/PROJECT-CROSSCHECK-2026-10-28.md).
+
+**Latest implementation: Step 8 local laptop traffic capture.** A timed Windows PktMon capture can now be converted into the existing CSV scan format using pinned CICFlowMeter calculations. Capture data stays local. This is a verified workflow on the current laptop; setup on other computers still needs work. See the [change review](docs/IMPLEMENTATION-STEP-08.md) and [capture instructions](tools/laptop_capture/README.md).
+
+[Step 7](docs/IMPLEMENTATION-STEP-07.md) adds saved-record inspection in React. Open `http://127.0.0.1:8765/react/#scan`, choose a saved scan and select a record ID. The inspector shows its saved predictions and Tree SHAP contributions, including their units and how they add up. It verifies the scan, record and model identity before displaying an explanation.
 
 [Step 6](docs/IMPLEMENTATION-STEP-06.md) adds recorded CV and validation results at `/react/#experiments`: model switching, per-class errors, confusion matrices, all candidate scores and checked JSON downloads. Neither screen introduces new accuracy measurements or replaces a model.
 

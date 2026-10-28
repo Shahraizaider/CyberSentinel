@@ -1,5 +1,10 @@
 # CyberSentinel — tumhara project
 
+Current detailed guides: [poora project](docs/PROJECT-EXPLAINED-ROMAN-URDU.md),
+[apne PC ka traffic](docs/PC-TRAFFIC-GUIDE-ROMAN-URDU.md),
+[presentation aur viva](docs/PRESENTATION-GUIDE-ROMAN-URDU.md), aur
+[verified cross-check](docs/PROJECT-CROSSCHECK-2026-10-28.md).
+
 ## Kaise chalana hai
 
 `START-CYBERSENTINEL.cmd` par double-click karo. Dashboard browser mein khulega.
@@ -67,9 +72,11 @@ results dekho. Dataset subset aur random split ki limitation bhi batao.
 
 ## Agle research experiments
 
-Abhi Friday ka limited real dataset use hota hai. Full-week data, day-held-out
-evaluation, unknown-class holdout aur threshold trade-offs future experiments
-hain. Is first build ko production firewall ya zero-day detector mat kehna.
+Active model Friday ke limited dataset par hai. Full-week sampled day-held-out
+evaluation already hui hai; uska negative Thursday result upar diya hai.
+Untouched external-network evaluation aur declared threshold trade-offs abhi
+research follow-ups hain. Is build ko production firewall ya zero-day detector
+mat kehna.
 
 ## Phone se kahin se bhi kholo
 
