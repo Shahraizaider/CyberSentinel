@@ -1,4 +1,6 @@
 .venv/
+.vercel/
+public/
 .private/
 .env
 .env.*

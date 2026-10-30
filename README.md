@@ -1,5 +1,10 @@
 # CyberSentinel
 
+**Hosting update:** [Step 9](docs/IMPLEMENTATION-STEP-09.md) prepares the app for
+Vercel Hobby with private shared scan storage and consistent hosted sessions.
+The code is locally tested; cloud deployment is still pending. See
+[deployment status](DEPLOYMENT.md).
+
 **Start here:** [Project explained in Roman Urdu](docs/PROJECT-EXPLAINED-ROMAN-URDU.md)
 · [PC traffic guide](docs/PC-TRAFFIC-GUIDE-ROMAN-URDU.md)
 · [Presentation and viva](docs/PRESENTATION-GUIDE-ROMAN-URDU.md)

@@ -74,7 +74,7 @@ export default function ScanPage() {
     const controller = new AbortController();
     setSetup({ loading: true, ready: false, error: null });
     getJson('/api/status', { signal: controller.signal })
-      .then(status => { if (!controller.signal.aborted) setSetup({ loading: false, ready: status.ready, error: null }); })
+      .then(status => { if (!controller.signal.aborted) setSetup({ loading: false, ready: status.ready, maxBytes: status.scan_max_bytes, error: null }); })
       .catch(error => { if (!controller.signal.aborted) setSetup({ loading: false, ready: false, error }); });
     setHistoryError(null);
     getJson('/api/scans', { signal: controller.signal })
@@ -87,7 +87,7 @@ export default function ScanPage() {
   async function submit(event) {
     event.preventDefault();
     if (busy.current || !setup.ready) return;
-    try { validateScanFile(file); } catch (error) { setUploadError(error); return; }
+    try { validateScanFile(file, setup.maxBytes); } catch (error) { setUploadError(error); return; }
     busy.current = true;
     const controller = new AbortController();
     uploadRequest.current = controller;
@@ -112,7 +112,7 @@ export default function ScanPage() {
     <ErrorNotice error={setup.error} />
     {!setup.loading && !setup.error && !setup.ready && <div className="notice">No saved model is loaded. New scans are unavailable; saved results can still be opened.</div>}
     <div className="scan-layout"><section className="panel scan-upload" aria-labelledby="upload-title">
-      <h2 id="upload-title">Choose a flow CSV</h2><p>Up to 10 MB and 10,000 records. Required columns must match the feature template. A Label column is optional and will be ignored.</p>
+      <h2 id="upload-title">Choose a flow CSV</h2><p>Up to {(setup.maxBytes || 10 * 1024 * 1024) / (1024 * 1024)} MB and 10,000 records. Required columns must match the feature template. A Label column is optional and will be ignored.</p>
       <form onSubmit={submit}>
         <label htmlFor="flow-csv">CSV file</label><input id="flow-csv" type="file" accept=".csv,text/csv" disabled={uploading || !setup.ready} onChange={event => { setFile(event.target.files[0] || null); setUploadError(null); setCompleted(null); }} />
         {file && <p className="file-name">{file.name} · {(file.size / 1024).toFixed(1)} KB</p>}

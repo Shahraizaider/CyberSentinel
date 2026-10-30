@@ -5,6 +5,19 @@ import { contribution, modelOutput, rawValue } from '../src/explanation.js';
 
 const response = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 
+test('hosted upload limit is checked before sending a multipart request', async () => {
+  const file = { name: 'flows.csv', size: 5 * 1024 * 1024 };
+  let calls = 0;
+  await assert.rejects(createScan(file, { fetcher: async (path, options) => {
+    calls++;
+    assert.equal(path, '/api/session');
+    assert.equal(options.method, undefined);
+    return response({ csrf_token: 'session-token', scan_max_bytes: 4 * 1024 * 1024 });
+  } }), /4 MB/);
+  assert.equal(calls, 1);
+  assert.doesNotThrow(() => validateScanFile(file));
+});
+
 const selectedRow = { index: 26, id: 'SCAN-00027', prediction: 'Bot' };
 const selectedSummary = { run_id: 'run-a', classifier: 'XGBoost' };
 const explanation = { scan_id: 'scan-a', record_index: 26, record_id: 'SCAN-00027', run_id: 'run-a',

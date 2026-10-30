@@ -1,5 +1,6 @@
 """Remote login and shared review state. Never infer local access from proxy headers."""
 import io
+import hmac
 import os
 from pathlib import Path
 import json
@@ -13,7 +14,7 @@ from flask import jsonify, redirect, render_template, request, session, Response
 
 
 class RemoteGateway:
-    """Only the separately bound tunnel listener sets this trusted WSGI marker."""
+    """Trusted tunnel and hosted entry points set this WSGI marker."""
     def __init__(self, application):
         self.application = application
 
@@ -24,6 +25,13 @@ class RemoteGateway:
 
 def is_remote():
     return bool(request.environ.get('cybersentinel.remote'))
+
+
+def hosted_csrf_token(secret):
+    """A shared signing key keeps POSTs valid across hosted worker processes."""
+    if len(secret) < 32:
+        raise RuntimeError('Hosted mode needs a 32+ character signing secret.')
+    return hmac.new(secret.encode(), b'CyberSentinel POST token v1', 'sha256').hexdigest()
 
 
 def install(app,root,state,csrf_token):
@@ -151,6 +159,19 @@ def install(app,root,state,csrf_token):
         if not bundle:
             return jsonify(error='Train a model first.'),409
         run = bundle['metadata']['run_id']
+        store = app.config.get('CLOUD_STORE')
+        if store is not None:
+            if request.method == 'POST':
+                data = request.get_json(silent=True) or {}
+                if data.get('run_id') != run:
+                    return jsonify(error='The training run changed. Reload the dashboard.'),409
+                if type(data.get('reviewed')) is not bool:
+                    return jsonify(error='reviewed must be true or false.'),400
+                flow = data.get('id')
+                if not isinstance(flow,str) or not any(r['id']==flow and r['status']!='Benign' for r in bundle['records']):
+                    return jsonify(error='Alert does not exist.'),400
+                store.set_review(run, flow, data['reviewed'])
+            return jsonify(run_id=run,reviewed=store.reviewed(run))
         with database() as con:
             if request.method=='POST':
                 data = request.get_json(silent=True) or {}

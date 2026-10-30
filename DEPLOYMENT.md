@@ -1,4 +1,67 @@
-# CyberSentinel on Render
+# CyberSentinel hosting
+
+## Current route: Vercel Hobby
+
+Render requested a payment card during account verification. That deployment
+has been stopped; no paid plan is authorized. The alternative is the existing
+Vercel Hobby account, with Flask inference, the React build and a private Blob
+store for saved scans and alert reviews. Vercel deployment is not live yet.
+
+The Vercel entry point is `vercel_app:app` in `pyproject.toml`. It loads the
+published model at startup and wraps every request in the remote login gateway.
+Model training and laptop tunnel controls remain unavailable on the hosted app.
+`tools/build_vercel.mjs` builds React and copies static assets to `public/static`.
+The existing local launcher and Render Docker entry point are retained.
+
+Vercel instances do not share local files. `cloud_store.py` therefore stores
+saved scan inputs and predictions in **private** Blob objects. Small history
+objects become visible only after the full scan is saved. Alert reviews use
+one object per alert so concurrent changes to different alerts do not overwrite
+each other. A failure between a full scan write and its history write may leave
+an unlisted object; this is not a transactional database. History lists the
+latest 30 scans but does not delete older scans. Downloads remain important.
+
+The hosted POST token is derived from the signing secret so requests can move
+between workers. Login attempts are still limited per worker, not globally.
+All users of the shared application password share its scan/review workspace.
+Do not describe this as a multi-tenant or security-audited production service.
+
+Vercel uploads are limited to **4 MB** (10,000 rows maximum) to leave room below
+the platform request limit. The local app still accepts 10 MB. Both interfaces
+display the configured limit. Model settings, thresholds and predictions have
+not changed.
+
+### Deployment steps still to complete
+
+1. Allow the existing Vercel GitHub App to access only the additional
+   `Shahraizaider/CyberSentinel` repository. Keep its existing repository access.
+2. Import this repository on the **Hobby** plan, root directory `./`, Flask
+   framework, main branch. Use the build command in `vercel.json`.
+3. Configure `CYBERSENTINEL_SECRET` (32+ random characters) and
+   `CYBERSENTINEL_PASSWORD` (16+ characters) as secret environment variables.
+   Enter/generate these in the provider UI, never in GitHub or this document.
+4. Create a **private** Vercel Blob store and connect it to this project.
+   Use separate stores for production and previews if they need different data.
+   The SDK uses the connected store's OIDC credentials or read-write token;
+   no storage credential is exposed to the browser.
+5. Verify a successful Linux build, function size and cold-start memory/time.
+   Then check HTTPS health, unauthenticated API denial, login, CSV upload,
+   history after a different worker, SHAP, PDF/CSV downloads and logout.
+6. Record the verified production URL here. Do not call the service deployed
+   just because local tests passed.
+
+The Hobby plan and Blob have monthly quotas; exceeding them can pause the
+service. No Pro trial, paid upgrade or card entry is part of this setup.
+The previously captured real laptop traffic has not been uploaded to Vercel.
+
+References checked 30 October 2026:
+[Flask deployment](https://vercel.com/docs/frameworks/backend/flask),
+[Hobby plan](https://vercel.com/docs/plans/hobby),
+[private Blob storage](https://vercel.com/docs/vercel-blob/private-storage),
+[Blob quotas](https://vercel.com/docs/vercel-blob/usage-and-pricing),
+[function limits](https://vercel.com/docs/functions/limitations).
+
+## Retained Render package
 
 The reviewed source package is built by `package_deploy.py`. It contains the
 trained Friday model, results, separate-day evaluation, application, templates,
@@ -31,8 +94,8 @@ https://github.com/Shahraizaider/CyberSentinel (initial source commit
 allowlisted files, including the trained model; later commits add the React and
 research work. During the 28–29 October cross-check, the existing Render account
 was signed in and its GitHub connection successfully listed this repository.
-The free Docker service configuration is being prepared; no live service is
-claimed until build and HTTPS verification are recorded here.
+Render later requested a payment card, which is outside the chosen no-card
+route. This package remains available, but that deployment is not proceeding.
 
 Deployment sequence:
 

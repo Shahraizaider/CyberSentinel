@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "flask",
+  "buildCommand": "node tools/build_vercel.mjs",
+  "functions": {
+    "vercel_app.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{.venv/**,.private/**,.git/**,frontend/node_modules/**,frontend/.pnpm-store/**,tests/**,docs/**,tools/laptop_capture/**,*.log,artifacts/day-held-out/**,artifacts/baseline-*/**,artifacts/predictions.csv}"
+    }
+  }
+}

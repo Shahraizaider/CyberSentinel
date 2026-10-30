@@ -10,7 +10,7 @@ import threading
 from pathlib import Path
 from flask import Flask, jsonify, render_template, request, Response, send_from_directory
 from werkzeug.exceptions import HTTPException
-from access import install, RemoteGateway, is_remote
+from access import install, RemoteGateway, is_remote, hosted_csrf_token
 from scan_api import install as install_scans
 from experiments import install as install_experiments
 
@@ -19,16 +19,23 @@ DATA = Path(os.environ.get('CYBERSENTINEL_DATA_DIR',str(ROOT.parent/'data')))
 HOSTED = os.environ.get('CYBERSENTINEL_HOSTED') == '1'
 PRIVATE = Path(os.environ.get('CYBERSENTINEL_PRIVATE_DIR',str(ROOT/'.private')))
 UPLOADS = DATA/'uploads'
-TOKEN = secrets.token_urlsafe(32)
+TOKEN = hosted_csrf_token(os.environ.get('CYBERSENTINEL_SECRET','')) if HOSTED else secrets.token_urlsafe(32)
 app = Flask(__name__)
 hosts=['127.0.0.1','localhost']
 if HOSTED:
     public_host=os.environ.get('RENDER_EXTERNAL_HOSTNAME') or os.environ.get('CYBERSENTINEL_HOSTNAME')
     if not public_host:raise RuntimeError('Hosted mode requires its exact public hostname.')
     hosts.append(public_host)
+    if os.environ.get('VERCEL') == '1':
+        hosts.extend(host for key in ('VERCEL_URL','VERCEL_PROJECT_PRODUCTION_URL')
+                     if (host := os.environ.get(key)))
 else:
     hosts.append('.trycloudflare.com')
 app.config.update(MAX_CONTENT_LENGTH=(10 if HOSTED else 200)*1024*1024, TRUSTED_HOSTS=hosts, HOSTED=HOSTED, PRIVATE_DIRECTORY=str(PRIVATE),SCAN_DIRECTORY=str(PRIVATE/'scans'))
+app.config['SCAN_MAX_BYTES'] = 4 * 1024 * 1024 if os.environ.get('VERCEL') == '1' else 10 * 1024 * 1024
+if os.environ.get('VERCEL') == '1':
+    # Leave room for multipart form headers below Vercel's 4.5 MB request limit.
+    app.config['MAX_CONTENT_LENGTH'] = 4 * 1024 * 1024 + 64 * 1024
 state = {'bundle':None, 'training':False, 'message':'Ready', 'error':None}
 state_lock = threading.Lock()
 
@@ -75,14 +82,14 @@ def react_overview():
 def session_context():
     # The existing access boundary protects remote API requests; this response
     # inherits no-store and supplies the same POST token as the legacy page.
-    return jsonify(csrf_token=TOKEN)
+    return jsonify(csrf_token=TOKEN,scan_max_bytes=app.config['SCAN_MAX_BYTES'])
 
 
 @app.get('/api/status')
 def status():
     b = state['bundle']
     return jsonify(service='CyberSentinel',training=state['training'],message=state['message'],error=state['error'],
-                   hosted=HOSTED,training_allowed=not HOSTED,ready=b is not None,run_id=b['metadata']['run_id'] if b else None)
+                   hosted=HOSTED,training_allowed=not HOSTED,scan_max_bytes=app.config['SCAN_MAX_BYTES'],ready=b is not None,run_id=b['metadata']['run_id'] if b else None)
 
 
 @app.get('/api/summary')

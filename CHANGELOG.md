@@ -5,6 +5,19 @@ still pending. It describes real changes; it is not reconstructed Git history.
 The initial repository import contains the application as a current snapshot;
 it does not reconstruct earlier Git history.
 
+## Step 9 Prepare Vercel hosting — 31 October 2026
+
+- **Before:** the app expected one running server with local files; the Render
+  deployment route stopped at a card requirement.
+- **After:** a Vercel entry point and build configuration use the same saved
+  model, private Blob storage and a hosted POST token shared between workers.
+  Hosted CSV uploads are limited to 4 MB; local uploads remain 10 MB.
+- **Checks:** 78 Python tests, 20 React tests, the production frontend build and
+  a local Vercel-entry login/scan/SHAP/export/logout check passed. Cloud storage
+  was simulated. The trained model hash is unchanged.
+- **Remaining:** repository permission, provider setup, Linux build and actual
+  HTTPS/private-storage verification. This is not yet a live deployment.
+
 ## Step 8 Local laptop traffic capture — 24 October 2026
 
 The CSV scanner accepted extracted flow features, but the project had no path

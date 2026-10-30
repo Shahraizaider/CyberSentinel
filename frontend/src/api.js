@@ -38,16 +38,17 @@ export async function getOverview(options) {
   return { status, summary };
 }
 
-export function validateScanFile(file) {
+export function validateScanFile(file, maxBytes = 10 * 1024 * 1024) {
   if (!file || !file.name?.toLowerCase().endsWith('.csv')) throw new ApiError('Choose a CSV file containing flow features.', 400);
   if (!file.size) throw new ApiError('The CSV is empty. Choose a file with at least one record.', 400);
-  if (file.size > 10 * 1024 * 1024) throw new ApiError('Choose a CSV of 10 MB or smaller.', 400);
+  if (file.size > maxBytes) throw new ApiError(`Choose a CSV of ${maxBytes / (1024 * 1024)} MB or smaller.`, 400);
 }
 
 export async function createScan(file, options) {
   validateScanFile(file);
-  // Fetch the current process token instead of storing one in the static build.
+  // Fetch the current session token instead of storing one in the static build.
   const session = await getJson('/api/session', options);
+  validateScanFile(file, session.scan_max_bytes || 10 * 1024 * 1024);
   if (typeof session.csrf_token !== 'string' || !session.csrf_token) throw new ApiError('Could not confirm this session. Reload the page before scanning.', 403);
   const body = new FormData();
   body.append('file', file);

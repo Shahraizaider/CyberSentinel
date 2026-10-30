@@ -40,10 +40,10 @@ class ReactRouteTests(unittest.TestCase):
         self.assertEqual(response.status_code, 503)
         self.assertIn('not been built', response.json['error'])
 
-    def test_session_bootstrap_is_not_cached_and_exposes_only_post_token(self):
+    def test_session_bootstrap_is_not_cached_and_exposes_token_and_upload_limit(self):
         response = self.client.get('/api/session')
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json, {'csrf_token': service.TOKEN})
+        self.assertEqual(response.json, {'csrf_token': service.TOKEN, 'scan_max_bytes': 10*1024*1024})
         self.assertEqual(response.headers['Cache-Control'], 'no-store')
         self.assertNotIn('Access-Control-Allow-Origin', response.headers)
 

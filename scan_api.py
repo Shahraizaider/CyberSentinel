@@ -8,7 +8,7 @@ import threading
 from datetime import datetime,timezone
 from pathlib import Path
 from flask import jsonify,request,Response
-from werkzeug.exceptions import NotFound,Conflict
+from werkzeug.exceptions import NotFound,Conflict,RequestEntityTooLarge
 
 
 def install(app,root,state):
@@ -21,6 +21,8 @@ def install(app,root,state):
     def read(scan_id):
         if not re.fullmatch(r'[a-f0-9]{32}',scan_id):
             raise NotFound('Scan does not exist.')
+        if app.config.get('CLOUD_STORE') is not None:
+            return app.config['CLOUD_STORE'].read_scan(scan_id)
         path=directory()/(scan_id+'.json')
         if not path.exists():
             raise NotFound('Scan does not exist.')
@@ -44,6 +46,8 @@ def install(app,root,state):
     @app.route('/api/scans',methods=['GET','POST'])
     def scans():
         if request.method=='GET':
+            if app.config.get('CLOUD_STORE') is not None:
+                return jsonify(scans=app.config['CLOUD_STORE'].list_scans())
             files=sorted(directory().glob('*.json'),key=lambda p:p.stat().st_mtime,reverse=True)[:30]
             return jsonify(scans=[json.loads(p.read_text(encoding='utf-8'))['summary'] for p in files])
         b=state['bundle']
@@ -55,7 +59,10 @@ def install(app,root,state):
             upload=request.files.get('file')
             if not upload or not upload.filename or Path(upload.filename).suffix.lower()!='.csv':
                 raise ValueError('Choose a CSV file to scan.')
-            raw=upload.read(scanner.MAX_BYTES+1)
+            max_bytes=min(scanner.MAX_BYTES,app.config.get('SCAN_MAX_BYTES',scanner.MAX_BYTES))
+            raw=upload.read(max_bytes+1)
+            if len(raw)>max_bytes:
+                raise RequestEntityTooLarge(f'Choose a CSV of {max_bytes // (1024*1024)} MB or smaller.')
             frame,info=scanner.read_csv(raw,b['features'])
             records,counts,mix=scanner.predict(b,frame)
             scan_id=secrets.token_hex(16)
@@ -64,6 +71,9 @@ def install(app,root,state):
                          classifier=b['metadata']['operational_classifier'],policy=b['metadata']['alert_policy']['name'],
                          counts=counts,prediction_mix=mix,**info)
             result={'summary':summary,'records':records}
+            if app.config.get('CLOUD_STORE') is not None:
+                app.config['CLOUD_STORE'].save_scan(scan_id,result,frame.to_csv(index=False))
+                return jsonify(summary=summary),201
             frame.to_csv(directory()/(scan_id+'.csv'),index=False)
             target=directory()/(scan_id+'.json');temp=target.with_suffix('.tmp')
             temp.write_text(json.dumps(result,allow_nan=False),encoding='utf-8');temp.replace(target)
@@ -86,7 +96,7 @@ def install(app,root,state):
             raise Conflict('This scan uses an older model. Scan the CSV again for current-model explanations.')
         import pandas as pd
         import scanner
-        frame=pd.read_csv(directory()/(scan_id+'.csv'))
+        frame=pd.read_csv(io.StringIO(result['csv']) if app.config.get('CLOUD_STORE') is not None else directory()/(scan_id+'.csv'))
         explanation=scanner.explain_scan(b,frame,result['records'],index)
         return jsonify(**explanation,scan_id=scan_id,record_index=index,
                        record_id=result['records'][index]['id'],run_id=result['summary']['run_id'])

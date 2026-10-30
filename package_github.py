@@ -5,12 +5,13 @@ from pathlib import Path
 import package_deploy
 
 ROOT=Path(__file__).resolve().parent
-DOCS=['README.md','CHANGELOG.md','GUIDE-ROMAN-URDU.md','V3-RESULTS.md','docs/IMPLEMENTATION-STEP-01.md',
+DOCS=['docs/IMPLEMENTATION-STEP-09.md','README.md','CHANGELOG.md','GUIDE-ROMAN-URDU.md','V3-RESULTS.md','docs/IMPLEMENTATION-STEP-01.md',
       'docs/IMPLEMENTATION-STEP-02.md','docs/IMPLEMENTATION-STEP-03.md','docs/IMPLEMENTATION-STEP-04.md','docs/IMPLEMENTATION-STEP-05.md','docs/IMPLEMENTATION-STEP-06.md','docs/IMPLEMENTATION-STEP-07.md','docs/PROPOSAL-REFINED.md','docs/PROJECT-MAP.md',
       'UPGRADE-RESULTS.md','EXPERIMENT-RESULTS.md','PROJECT_BRIEF.md','docs/IMPLEMENTATION-STEP-08.md',
       'docs/PROJECT-EXPLAINED-ROMAN-URDU.md','docs/PC-TRAFFIC-GUIDE-ROMAN-URDU.md',
       'docs/PRESENTATION-GUIDE-ROMAN-URDU.md','docs/PROJECT-CROSSCHECK-2026-10-28.md']
-EXTRA=['launcher.py','evaluate_days.py','requirements.txt','requirements.lock.txt','frontend/tests/api.test.js',
+EXTRA=['vercel_app.py','cloud_store.py','vercel.json','pyproject.toml','tools/build_vercel.mjs',
+       'launcher.py','evaluate_days.py','requirements.txt','requirements.lock.txt','frontend/tests/api.test.js',
        'research/__init__.py','research/rf_search.py','research/results/rf-gridsearch-2026-10-15-verified.json',
        'research/xgb_search.py','research/results/xgb-gridsearch-2026-10-16-checked.json',
        'research/validation_compare.py','research/validation-plan.json','research/results/validation-2026-10-23-checked.json',
