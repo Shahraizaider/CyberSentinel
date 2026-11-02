@@ -3,7 +3,9 @@ import { createRoot } from 'react-dom/client';
 import { getOverview } from './api.js';
 import ScanPage from './ScanPage.jsx';
 import ExperimentsPage from './ExperimentsPage.jsx';
+import AiReviewPage from './AiReviewPage.jsx';
 import './styles.css';
+import './assistant.css';
 
 const number = value => value == null ? '—' : Number(value).toLocaleString();
 const percent = value => Number.isFinite(value) ? `${(value * 100).toFixed(2)}%` : '—';
@@ -14,7 +16,8 @@ function Navigation({ view }) {
     <p className="nav-caption">WORKSPACE</p>
     <nav aria-label="Workspace">
       <a className={view === 'overview' ? 'active' : ''} aria-current={view === 'overview' ? 'page' : undefined} href="#overview">Overview</a>
-      <a className={view === 'scan' ? 'active' : ''} aria-current={view === 'scan' ? 'page' : undefined} href="#scan">Scan CSV</a>
+      <a className={view === 'scan' ? 'active' : ''} aria-current={view === 'scan' ? 'page' : undefined} href="#scan">Scan CSV / JSON</a>
+      <a className={view === 'assistant' ? 'active' : ''} aria-current={view === 'assistant' ? 'page' : undefined} href="#assistant">AI report review</a>
       <a className={view === 'experiments' ? 'active' : ''} aria-current={view === 'experiments' ? 'page' : undefined} href="#experiments">Experiment results</a>
       <a href="/#models">Model comparison <span>↗</span></a>
       <a href="/#dataset">Dataset and evaluation <span>↗</span></a>
@@ -83,7 +86,7 @@ function OverviewPage() {
 }
 
 function App() {
-  const readView = () => ({ '#scan': 'scan', '#experiments': 'experiments' }[window.location.hash] || 'overview');
+  const readView = () => ({ '#scan': 'scan', '#experiments': 'experiments', '#assistant': 'assistant' }[window.location.hash] || 'overview');
   const [view, setView] = useState(readView);
   useEffect(() => {
     const changed = () => setView(readView());
@@ -91,8 +94,8 @@ function App() {
     return () => window.removeEventListener('hashchange', changed);
   }, []);
   return <div className="app-shell"><Navigation view={view} /><main>
-    <header className="topbar"><span>Workspace / {{ scan: 'Scan CSV', experiments: 'Experiment results', overview: 'Overview' }[view]}</span><a href="/">Open full dashboard ↗</a></header>
-    <div className="content">{view === 'scan' ? <ScanPage /> : view === 'experiments' ? <ExperimentsPage /> : <OverviewPage />}</div>
+    <header className="topbar"><span>Workspace / {{ scan: 'Scan CSV / JSON', assistant: 'AI report review', experiments: 'Experiment results', overview: 'Overview' }[view]}</span><a href="/">Open full dashboard ↗</a></header>
+    <div className="content">{view === 'scan' ? <ScanPage /> : view === 'experiments' ? <ExperimentsPage /> : view === 'assistant' ? <AiReviewPage /> : <OverviewPage />}</div>
   </main></div>;
 }
 

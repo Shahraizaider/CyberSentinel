@@ -40,6 +40,9 @@ def install(app,root,state):
     def scan_example():
         b=state['bundle']
         if not b:raise Conflict('Train a model first.')
+        if request.args.get('format') == 'json':
+            return Response(b['test_x'].head(12).to_json(orient='records'),mimetype='application/json',
+                            headers={'Content-Disposition':'attachment; filename=recorded-example-not-new-traffic.json'})
         return Response(b['test_x'].head(12).to_csv(index=False),mimetype='text/csv',
                         headers={'Content-Disposition':'attachment; filename=recorded-example-not-new-traffic.csv'})
 
@@ -57,13 +60,13 @@ def install(app,root,state):
         try:
             import scanner
             upload=request.files.get('file')
-            if not upload or not upload.filename or Path(upload.filename).suffix.lower()!='.csv':
-                raise ValueError('Choose a CSV file to scan.')
+            if not upload or not upload.filename:
+                raise ValueError('Choose a CSV or JSON file to scan.')
             max_bytes=min(scanner.MAX_BYTES,app.config.get('SCAN_MAX_BYTES',scanner.MAX_BYTES))
             raw=upload.read(max_bytes+1)
             if len(raw)>max_bytes:
-                raise RequestEntityTooLarge(f'Choose a CSV of {max_bytes // (1024*1024)} MB or smaller.')
-            frame,info=scanner.read_csv(raw,b['features'])
+                raise RequestEntityTooLarge(f'Choose a flow file of {max_bytes // (1024*1024)} MB or smaller.')
+            frame,info=scanner.read_upload(raw,upload.filename,b['features'])
             records,counts,mix=scanner.predict(b,frame)
             scan_id=secrets.token_hex(16)
             summary=dict(id=scan_id,filename=upload.filename.replace('\\','/').split('/')[-1][:180],
@@ -91,15 +94,18 @@ def install(app,root,state):
 
     @app.get('/api/scans/<scan_id>/explain/<int:index>')
     def scan_explain(scan_id,index):
+        return jsonify(explanation_for(scan_id,index))
+
+    def explanation_for(scan_id,index):
         result=read(scan_id);b=state['bundle']
         if not b or result['summary']['run_id']!=b['metadata']['run_id']:
-            raise Conflict('This scan uses an older model. Scan the CSV again for current-model explanations.')
+            raise Conflict('This scan uses an older model. Scan the flow file again for current-model explanations.')
         import pandas as pd
         import scanner
         frame=pd.read_csv(io.StringIO(result['csv']) if app.config.get('CLOUD_STORE') is not None else directory()/(scan_id+'.csv'))
         explanation=scanner.explain_scan(b,frame,result['records'],index)
-        return jsonify(**explanation,scan_id=scan_id,record_index=index,
-                       record_id=result['records'][index]['id'],run_id=result['summary']['run_id'])
+        return dict(**explanation,scan_id=scan_id,record_index=index,
+                    record_id=result['records'][index]['id'],run_id=result['summary']['run_id'])
 
     @app.get('/api/scans/<scan_id>/export')
     def scan_export(scan_id):
@@ -114,3 +120,6 @@ def install(app,root,state):
         from reports import scan_pdf
         return Response(scan_pdf(read(scan_id)),mimetype='application/pdf',
                         headers={'Content-Disposition':'attachment; filename=cybersentinel-scan-report.pdf'})
+
+    from ai_service import install as install_ai
+    install_ai(app, root, explanation_for)

@@ -114,7 +114,7 @@ class ScanHttpTests(unittest.TestCase):
             self.assertEqual(c.get(path+'/explain/0').status_code,200)
             pdf=c.get(path+'/report');self.assertEqual(pdf.status_code,200)
             pages=PdfReader(io.BytesIO(pdf.data)).pages;text=' '.join(p.extract_text() for p in pages)
-            self.assertIn('CSV scan report',text);self.assertIn('no accuracy or recall',text)
+            self.assertIn('Flow scan report',text);self.assertIn('no accuracy or recall',text)
             (ROOT.parent/'temp/scan-report-preview.pdf').write_bytes(pdf.data)
             stored=Path(directory)/(scan_id+'.json');result=json.loads(stored.read_text());result['summary']['run_id']='old'
             stored.write_text(json.dumps(result))

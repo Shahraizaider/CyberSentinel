@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { getScanExplanation } from './api.js';
 import { contribution, modelOutput, rawValue } from './explanation.js';
+import RecordAssistant from './RecordAssistant.jsx';
 
 const percent = value => Number.isFinite(value) ? `${(value * 100).toFixed(2)}%` : '—';
 
@@ -44,7 +45,7 @@ export default function FlowDetail({ scanId, row, summary, onClose }) {
     <h3>Why this prediction?</h3>
     {view.loading && <p className="notice" role="status">Calculating Tree SHAP for this record…</p>}
     {view.error && <div className="notice error" role="alert"><p>{view.error.message}</p>{view.error.status === 401 ? <a href="/login">Sign in</a> : <button type="button" onClick={() => setRefresh(value => value + 1)}>Retry explanation</button>}</div>}
-    {view.data && <Explanation data={view.data} />}
+    {view.data && <><Explanation data={view.data} /><RecordAssistant key={`${scanId}-${row.index}-${summary.run_id}`} scanId={scanId} row={row} summary={summary} /></>}
     </div>
   </section>;
 }

@@ -1,9 +1,68 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createScan, getExperiments, getJson, getOverview, getScanExplanation, getScanResults, validateScanFile } from '../src/api.js';
+import { createScan, getExperiments, getJson, getOverview, getScanExplanation, getScanResults, validateScanFile, validatePdf, reviewPdf, explainWithAI, postWithSession } from '../src/api.js';
 import { contribution, modelOutput, rawValue } from '../src/explanation.js';
 
 const response = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+
+test('JSON flow files use the existing authenticated scan endpoint', async () => {
+  const file = new File(['[{"feature":1}]'], 'traffic.JSON');
+  const result = await createScan(file, { fetcher: async (path, options) => {
+    if (path === '/api/session') return response({ csrf_token: 'token' });
+    assert.equal(path, '/api/scans'); assert.equal(options.body.get('file').name, 'traffic.JSON');
+    return response({ summary: { input_format: 'json' } }, 201);
+  }});
+  assert.equal(result.summary.input_format, 'json');
+  assert.throws(() => validateScanFile(new File(['pdf'], 'report.pdf')), /CSV or JSON/);
+});
+
+test('PDF preview and analysis have explicit consent and matching file identities', async () => {
+  const file = new File(['%PDF-test'], 'report.pdf'); const calls = [];
+  const fetcher = async (path, options) => {
+    calls.push(path);
+    if (path === '/api/session') return response({ csrf_token: 'token' });
+    assert.equal(options.headers['X-Session-Token'], 'token');
+    if (path.endsWith('/analyze')) { assert.equal(options.body.get('consent'), 'true'); assert.equal(options.body.get('sha256'), 'hash'); }
+    return response({ sha256: 'hash', sources: [] });
+  };
+  const preview = await reviewPdf(file, {}, { fetcher });
+  await assert.rejects(reviewPdf(file, { preview }, { fetcher }), /Confirm/);
+  assert.equal(calls.length, 2);
+  await reviewPdf(file, { preview, consent: true }, { fetcher });
+  assert.equal(calls.at(-1), '/api/assistant/pdf/analyze');
+});
+
+test('PDF size/type checks happen before any network request', async () => {
+  let fetched = false;
+  await assert.rejects(reviewPdf(new File(['text'], 'report.txt'), {}, { fetcher: () => { fetched = true; } }), /PDF/);
+  assert.throws(() => validatePdf({ name: 'big.pdf', size: 4 * 1024 * 1024 + 1 }), /4 MB/);
+  assert.equal(fetched, false);
+});
+
+test('AI scan explanations reject identity mismatches and require consent', async () => {
+  const row = { index: 0, id: 'SCAN-00001', prediction: 'BENIGN' }; const summary = { run_id: 'run-a' };
+  const payload = { scan_id: 'scan-a', record_index: 0, record_id: row.id, run_id: 'run-a', predicted_class: 'BENIGN' };
+  let count = 0;
+  const fetcher = async (path, options) => {
+    count++;
+    if (path === '/api/session') return response({ csrf_token: 'token' });
+    assert.equal(JSON.parse(options.body).consent, true);
+    return response(payload);
+  };
+  await assert.rejects(explainWithAI('scan-a', row, summary, 'English', false, { fetcher }), /confirm/);
+  assert.equal(count, 0);
+  await explainWithAI('scan-a', row, summary, 'English', true, { fetcher });
+  payload.record_id = 'wrong';
+  await assert.rejects(explainWithAI('scan-a', row, summary, 'English', true, { fetcher }), error => error.status === 409);
+});
+
+test('missing CSRF token prevents API-key configuration from being submitted', async () => {
+  const paths = [];
+  await assert.rejects(postWithSession('/api/assistant/config', { json: { api_key: 'fake' } }, {
+    fetcher: async path => { paths.push(path); return response({}); },
+  }), error => error.status === 403);
+  assert.deepEqual(paths, ['/api/session']);
+});
 
 test('hosted upload limit is checked before sending a multipart request', async () => {
   const file = { name: 'flows.csv', size: 5 * 1024 * 1024 };

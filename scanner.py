@@ -1,6 +1,8 @@
 """Strict, label-optional batch inference using the existing trained bundle."""
 import csv
 import io
+import json
+import math
 from collections import Counter
 import numpy as np
 import pandas as pd
@@ -34,6 +36,67 @@ def read_csv(data, features):
         frame = pd.read_csv(io.StringIO(text),nrows=MAX_ROWS+1,low_memory=False)
     except (pd.errors.ParserError,pd.errors.EmptyDataError):
         raise ValueError('The CSV could not be parsed. Check delimiters and row lengths.') from None
+    return validate_frame(frame, features)
+
+
+def read_json(data, features):
+    """Accept a JSON array of flat records, using the CSV feature contract."""
+    if len(data) > MAX_BYTES:
+        raise ValueError('Scan files must be 10 MB or smaller.')
+
+    def unique_object(pairs):
+        result = {}
+        seen = set()
+        for key, value in pairs:
+            normalized = key.strip().lower()
+            if normalized in seen:
+                raise ValueError('JSON field names must be unique, ignoring case and spaces.')
+            seen.add(normalized)
+            result[key] = value
+        return result
+
+    def reject_constant(value):
+        raise ValueError('JSON numbers must be finite; use null for a missing value.')
+
+    def finite_float(value):
+        parsed = float(value)
+        if not math.isfinite(parsed):
+            reject_constant(value)
+        return parsed
+
+    try:
+        records = json.loads(data.decode('utf-8-sig'), object_pairs_hook=unique_object,
+                             parse_constant=reject_constant, parse_float=finite_float)
+    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError):
+        raise ValueError('Use UTF-8 JSON containing an array of flow objects.') from None
+    if not isinstance(records, list) or not records:
+        raise ValueError('JSON must be a non-empty array of flow objects.')
+    if len(records) > MAX_ROWS:
+        raise ValueError('Scan up to 10,000 rows per file; split larger files first.')
+    expected = {f.lower() for f in features}
+    normalized = []
+    for index, record in enumerate(records, 1):
+        if not isinstance(record, dict):
+            raise ValueError(f'JSON record {index} must be an object.')
+        row = {key.strip().lower(): value for key, value in record.items()}
+        if not expected.issubset(row):
+            raise ValueError(f'JSON record {index} is missing required features. Use null for missing measurements.')
+        if any(isinstance(v, (dict, list, bool)) for v in row.values()):
+            raise ValueError(f'JSON record {index} must contain flat scalar values, not nested objects or booleans.')
+        normalized.append(row)
+    return validate_frame(pd.DataFrame(normalized), features)
+
+
+def read_upload(data, filename, features):
+    extension = filename.rsplit('.', 1)[-1].lower()
+    readers = {'csv': read_csv, 'json': read_json}
+    if extension not in readers:
+        raise ValueError('Choose a CSV or JSON flow file. Use PDF review for documents.')
+    frame, info = readers[extension](data, features)
+    return frame, dict(info, input_format=extension)
+
+
+def validate_frame(frame, features):
     if not len(frame):
         raise ValueError('The CSV needs at least one data row.')
     if len(frame)>MAX_ROWS:

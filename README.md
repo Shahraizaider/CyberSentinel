@@ -1,5 +1,12 @@
 # CyberSentinel
 
+**New in Step 10:** [JSON scans and Gemini report review](docs/IMPLEMENTATION-STEP-10.md).
+The React workspace accepts CSV/JSON flows and offers opt-in explanations of
+selected results. AI report review previews text PDFs locally before sending the
+reviewed text to Gemini. Enter your API key on that local page; never put it in
+GitHub or the frontend. PDF review summarizes documents rather than classifying
+them as network flows. Live API verification requires a key.
+
 **Hosting update:** [Step 9](docs/IMPLEMENTATION-STEP-09.md) prepares the app for
 Vercel Hobby with private shared scan storage and consistent hosted sessions.
 The code is locally tested; cloud deployment is still pending. See

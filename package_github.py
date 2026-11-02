@@ -5,7 +5,7 @@ from pathlib import Path
 import package_deploy
 
 ROOT=Path(__file__).resolve().parent
-DOCS=['docs/IMPLEMENTATION-STEP-09.md','README.md','CHANGELOG.md','GUIDE-ROMAN-URDU.md','V3-RESULTS.md','docs/IMPLEMENTATION-STEP-01.md',
+DOCS=['docs/IMPLEMENTATION-STEP-10.md','docs/IMPLEMENTATION-STEP-09.md','README.md','CHANGELOG.md','GUIDE-ROMAN-URDU.md','V3-RESULTS.md','docs/IMPLEMENTATION-STEP-01.md',
       'docs/IMPLEMENTATION-STEP-02.md','docs/IMPLEMENTATION-STEP-03.md','docs/IMPLEMENTATION-STEP-04.md','docs/IMPLEMENTATION-STEP-05.md','docs/IMPLEMENTATION-STEP-06.md','docs/IMPLEMENTATION-STEP-07.md','docs/PROPOSAL-REFINED.md','docs/PROJECT-MAP.md',
       'UPGRADE-RESULTS.md','EXPERIMENT-RESULTS.md','PROJECT_BRIEF.md','docs/IMPLEMENTATION-STEP-08.md',
       'docs/PROJECT-EXPLAINED-ROMAN-URDU.md','docs/PC-TRAFFIC-GUIDE-ROMAN-URDU.md',
@@ -36,8 +36,7 @@ def build():
     files=package_deploy.FILES+DOCS+EXTRA
     for folder in ['templates','static','tests']:
         files += [p.relative_to(ROOT).as_posix() for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts and not p.is_relative_to(ROOT/'static/react')]
-    private=json.loads((ROOT/'.private/access.json').read_text())
-    secrets=[private['password'].encode(),private['secret'].encode()]
+    secrets=package_deploy.private_credentials()
     target=ROOT.parent/'github-upload';target.mkdir(exist_ok=True)
     manifest={}
     for name in sorted(set(files)):

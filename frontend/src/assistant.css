@@ -1,0 +1,15 @@
+.ai-panel { padding: 24px; margin-bottom: 24px; }
+.ai-panel form { display: grid; gap: 12px; max-width: 700px; margin: 20px 0; }
+.ai-panel input { min-width: 0; max-width: 100%; }
+.ai-panel input[type="password"], .ai-panel input:not([type]) { padding: 11px; border: 1px solid #bdcdc5; border-radius: 6px; }
+.ai-panel p, .ai-result, .record-assistant { line-height: 1.7; overflow-wrap: anywhere; }
+.ai-panel details { margin: 18px 0; }
+.ai-panel summary, .ai-result summary { cursor: pointer; font-weight: 600; }
+.pdf-preview { max-height: 320px; overflow: auto; padding: 16px; background: #f4f8f5; border: 1px solid #cddbd2; margin: 16px 0; }
+.ai-consent { display: flex; align-items: flex-start; gap: 10px; margin: 18px 0; }
+.ai-consent input { flex: 0 0 auto; width: 18px; margin-top: 6px; }
+.ai-result { border-top: 1px solid #cddbd2; margin-top: 24px; padding-top: 18px; }
+.ai-result blockquote { margin: 8px 0 16px; padding: 8px 14px; border-left: 3px solid #267b62; background: #f3f8f5; }
+.ai-result cite { display: block; font-size: 12px; font-style: normal; }
+.record-assistant { border-top: 1px solid #cddbd2; margin-top: 24px; padding-top: 18px; }
+@media (max-width: 700px) { .ai-panel { padding: 18px; } }

@@ -13,7 +13,7 @@ dependencies = [
   "scipy==1.18.1", "shap==0.52.0", "six==1.17.0", "slicer==0.0.8",
   "threadpoolctl==3.7.0", "tqdm==4.70.1", "tzdata==2026.4",
   "waitress==3.0.2", "werkzeug==3.1.9", "xgboost-cpu==3.4.1",
-  "vercel-blob==0.5.0"
+  "vercel-blob==0.5.0", "pypdf==6.21.4"
 ]
 
 [tool.vercel]

@@ -112,15 +112,16 @@ export default function ScanPage() {
     <ErrorNotice error={setup.error} />
     {!setup.loading && !setup.error && !setup.ready && <div className="notice">No saved model is loaded. New scans are unavailable; saved results can still be opened.</div>}
     <div className="scan-layout"><section className="panel scan-upload" aria-labelledby="upload-title">
-      <h2 id="upload-title">Choose a flow CSV</h2><p>Up to {(setup.maxBytes || 10 * 1024 * 1024) / (1024 * 1024)} MB and 10,000 records. Required columns must match the feature template. A Label column is optional and will be ignored.</p>
+      <h2 id="upload-title">Choose a flow file</h2><p>CSV or JSON, up to {(setup.maxBytes || 10 * 1024 * 1024) / (1024 * 1024)} MB and 10,000 records. Required fields must match the feature template. A Label field is optional and will be ignored.</p>
       <form onSubmit={submit}>
-        <label htmlFor="flow-csv">CSV file</label><input id="flow-csv" type="file" accept=".csv,text/csv" disabled={uploading || !setup.ready} onChange={event => { setFile(event.target.files[0] || null); setUploadError(null); setCompleted(null); }} />
+        <label htmlFor="flow-csv">CSV or JSON file</label><input id="flow-csv" type="file" accept=".csv,.json,text/csv,application/json" disabled={uploading || !setup.ready} onChange={event => { setFile(event.target.files[0] || null); setUploadError(null); setCompleted(null); }} />
         {file && <p className="file-name">{file.name} · {(file.size / 1024).toFixed(1)} KB</p>}
         <button type="submit" disabled={uploading || !setup.ready || !file}>{uploading ? 'Scanning…' : 'Run scan'}</button>
       </form>
       <div className="scan-progress" aria-live="polite">{uploading && <p>Checking features and running the saved models. Please keep this page open.</p>}{completed && <p>Scan saved: {number(completed.rows)} records from {completed.filename}.</p>}</div>
       <ErrorNotice error={uploadError} />
-      {setup.ready && <div className="action-links"><a href="/api/scans/schema">Feature template</a><a href="/api/scans/example">Recorded example CSV</a></div>}
+      {setup.ready && <div className="action-links"><a href="/api/scans/schema">Feature template</a><a href="/api/scans/example">Example CSV</a><a href="/api/scans/example?format=json">Example JSON</a></div>}
+      <p className="table-note">JSON uses an array of flat objects, with one flow per object and the same required feature names. For PDF documents, open <a href="#assistant">AI report review</a>.</p>
       <p className="table-note">The example contains recorded test rows, not live traffic. Scanning uses the saved model and does not retrain it.</p>
     </section><section className="panel scan-history" aria-labelledby="history-title"><h2 id="history-title">Recent scans</h2><p>Saved in this workspace. Choose a scan to reopen its results.</p>
       <ErrorNotice error={historyError} />

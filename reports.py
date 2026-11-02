@@ -125,7 +125,7 @@ def evaluation_story(result):
 
 def scan_pdf(result):
     m=result['summary'];counts=m['counts']
-    story=[p('CyberSentinel','CSTitle'),p('CSV scan report','CSHeading'),p(f"File: {m['filename']} | Scanned {m['created_at']}"),
+    story=[p('CyberSentinel','CSTitle'),p('Flow scan report','CSHeading'),p(f"File: {m['filename']} | Format: {m.get('input_format','csv').upper()} | Scanned {m['created_at']}"),
            p(f"Model run {m['run_id']} | {m['classifier']} | {m['policy']}"),
            table([['Scanned records','Attack predictions','Review required','Benign'],
                   [m['rows'],counts.get('Attack predicted',0),counts.get('Review required',0),counts.get('Benign',0)]],[126,126,126,127]),
@@ -137,4 +137,4 @@ def scan_pdf(result):
     if flagged:story.append(table([['Record','Prediction','Probability','Status']]+[[r['id'],r['prediction'],pct(r['confidence']),r['status']] for r in flagged],[95,155,95,160]))
     else:story.append(p('No alerts triggered by the selected policy in this file. This does not prove the traffic is safe.'))
     story.append(p('Probabilities are uncalibrated. Feature names, capture method and units must match the training schema. Download the CSV results for every scanned row.'))
-    return build(story,'CyberSentinel CSV scan')
+    return build(story,'CyberSentinel flow scan')

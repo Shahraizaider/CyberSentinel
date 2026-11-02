@@ -20,6 +20,7 @@ python-dateutil==2.9.0.post0
 pytz==2026.4
 qrcode==8.2
 reportlab==4.5.1
+pypdf==6.21.4
 scikit-learn==1.9.1
 scipy==1.18.1
 shap==0.52.0

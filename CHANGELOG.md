@@ -5,6 +5,19 @@ still pending. It describes real changes; it is not reconstructed Git history.
 The initial repository import contains the application as a current snapshot;
 it does not reconstruct earlier Git history.
 
+## Step 10 JSON input and Gemini explanations — 3 November 2026
+
+- **Before:** scans accepted CSV only; interpreting a saved record required
+  reading SHAP values directly. PDFs could be exported but not reviewed.
+- **After:** JSON flows use the same validation and saved classifier. The React
+  interface can request an Gemini explanation of selected record facts or a
+  previewed text-PDF report, with explicit consent before sending evidence.
+- **Boundary:** PDFs are summarized as documents. The LLM cannot retrain the
+  model, replace predictions, or confirm attacks. Keys stay in private local
+  settings or server environment variables.
+- **Evidence and limits:** [Step 10](docs/IMPLEMENTATION-STEP-10.md). Provider
+  responses are simulated in tests; a live call needs the user's API key.
+
 ## Step 9 Prepare Vercel hosting — 31 October 2026
 
 - **Before:** the app expected one running server with local files; the Render
