@@ -76,7 +76,7 @@ class PdfAndResponseTests(unittest.TestCase):
             self.assertEqual(req.get_header('X-goog-api-key'), 'test-key')
             self.assertNotIn('test-key', req.full_url)
             self.assertNotIn('test-key', req.data.decode())
-            self.assertEqual(build.return_value.open.call_args.kwargs['timeout'], 35)
+            self.assertEqual(build.return_value.open.call_args.kwargs['timeout'], 75)
 
     def test_provider_failure_never_exposes_key_or_raw_error(self):
         error = urllib.error.HTTPError('https://generativelanguage.googleapis.com', 401, 'secret-provider-detail', {}, io.BytesIO(b'secret'))
@@ -102,6 +102,20 @@ class PdfAndResponseTests(unittest.TestCase):
             for model in ['https://example.com', 'gemini-x?key=leak', 'gemini-../other']:
                 with self.assertRaises(ValueError): ai.generate('key', model, [], 'English')
             build.assert_not_called()
+
+    def test_timeout_and_provider_overload_are_visible_without_retries(self):
+        failures = [
+            (TimeoutError(), '75 seconds'),
+            (urllib.error.HTTPError('https://generativelanguage.googleapis.com', 503,
+                                    'private provider detail', {}, io.BytesIO(b'private')), 'provider HTTP 503')]
+        for failure, message in failures:
+            with self.subTest(message=message), patch.object(ai.urllib.request, 'build_opener') as build:
+                build.return_value.open.side_effect = failure
+                with self.assertRaises(Exception) as caught:
+                    ai.generate('private-test-key', 'gemini-test', [], 'English')
+                self.assertIn(message, str(caught.exception))
+                self.assertNotIn('private', str(caught.exception))
+                self.assertEqual(build.return_value.open.call_count, 1)
 
 
 class AssistantHttpTests(unittest.TestCase):

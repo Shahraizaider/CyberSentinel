@@ -37,7 +37,7 @@ API usage runs under the user's Google AI Studio project. The selected model has
 - A SHA-256 check binds analysis to the previewed PDF. The feature does not save the document or AI response on the server.
 - Existing login and POST-token checks protect routes. API-key configuration is denied remotely, even after login.
 - Missing keys, quota/access failures, timeouts, refusals, incomplete output and invalid citations produce visible errors. No simulated fallback is shown to users.
-- One AI request at a time and 10 requests per 10 minutes **per worker**, with a 35-second HTTP timeout. This is not an account-wide spending limit. Browser cancellation does not guarantee cancellation of an already-sent API call.
+- One AI request at a time and 10 requests per 10 minutes **per worker**, with a 75-second HTTP timeout. This is not an account-wide spending limit. Browser cancellation or a timeout does not guarantee cancellation of an already-sent API call or release of provider quota.
 - PDF extraction limits reduce resource risk but are not a sandbox for arbitrary hostile files. Public production hosting still needs broader resource and abuse testing.
 
 ## Hosting
@@ -48,8 +48,10 @@ Set `GEMINI_API_KEY` as a server secret and optionally `CYBERSENTINEL_LLM_MODEL`
 
 Automated checks exercise CSV/JSON prediction equivalence, strict input validation, scan history/SHAP/exports, PDF extraction/limits, preview identity, consent, local-only key setup, authentication/CSRF, minimal outbound evidence, provider errors and response/citation validation.
 
-Verification on 3 November 2026: **94 Python tests and 25 frontend tests passed**, and the Vite production build completed. CSV and JSON produced identical predictions for the same 12 example records. The saved classifier artifact is unchanged. The local Gemini setup page and service health were checked.
+Verification on 3 November 2026: **95 Python tests and 25 frontend tests passed**, and the Vite production build completed. CSV and JSON produced identical predictions for the same 12 example records. The saved classifier artifact is unchanged. Against the running local service, the 12-record public JSON example, matching SHAP explanation, one-page PDF export and local PDF text preview also passed.
 
-Provider responses are simulated in automated tests. **A live Gemini call is still pending** until the user's own key is configured and project access is available. Saving a key alone is not a successful live test. Packaging checks also reject configured API credentials in allowlisted source files.
+Provider responses are simulated in automated tests. A key was then configured privately, and Google's read-only model endpoint confirmed access to `gemini-3.5-flash-lite` and support for generation. Actual generation did **not** succeed: requests timed out, and Google returned HTTP 503 `UNAVAILABLE` with a high-demand message. A bounded diagnostic request to `gemini-3.8-flash` also timed out; it was not saved as the selected model. No billing changes or automatic model fallback were introduced.
+
+The HTTP timeout is now 75 seconds, overload errors identify the provider status, and tests verify that failures do not trigger retries or expose provider details. **Successful live record and PDF explanations remain unverified.** No generated fallback is presented as a real result. Only public benchmark/example facts were used for these checks. Packaging checks reject configured API credentials in allowlisted source files.
 
 Sources: [Gemini API](https://ai.google.dev/api/generate-content), [structured output](https://ai.google.dev/gemini-api/docs/structured-output), [model](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite), [pricing and free tier](https://ai.google.dev/gemini-api/docs/pricing), [data use](https://ai.google.dev/gemini-api/terms), [PDF extraction](https://pypdf.readthedocs.io/en/stable/user/extract-text.html).

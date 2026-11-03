@@ -16,7 +16,10 @@ it does not reconstruct earlier Git history.
   model, replace predictions, or confirm attacks. Keys stay in private local
   settings or server environment variables.
 - **Evidence and limits:** [Step 10](docs/IMPLEMENTATION-STEP-10.md). Provider
-  responses are simulated in tests; a live call needs the user's API key.
+  responses are simulated in tests. The live key/model access check passed, but
+  generation returned provider overload/timeouts. A 75-second timeout and visible
+  overload errors now distinguish this failure; requests are not retried automatically.
+  Successful live explanations remain unverified. 95 Python tests pass.
 
 ## Step 9 Prepare Vercel hosting — 31 October 2026
 

@@ -149,7 +149,7 @@ def generate(key, model, sources, language):
     req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent',
           data=json.dumps(payload).encode(), headers={'x-goog-api-key': key, 'Content-Type': 'application/json'}, method='POST')
     try:
-        with urllib.request.build_opener(NoRedirect()).open(req, timeout=35) as response:
+        with urllib.request.build_opener(NoRedirect()).open(req, timeout=75) as response:
             raw = response.read(128 * 1024 + 1)
         if len(raw) > 128 * 1024:
             raise BadGateway('The AI response was too large.')
@@ -163,9 +163,13 @@ def generate(key, model, sources, language):
             raise TooManyRequests('Gemini quota or rate limit reached. Check your API account before retrying.') from None
         if code == 404:
             raise ServiceUnavailable('This Gemini model is unavailable for your project. Check the model in local AI setup.') from None
-        raise BadGateway('Gemini could not complete this request. Check model availability and try later.') from None
-    except (urllib.error.URLError, TimeoutError, OSError):
-        raise ServiceUnavailable('Could not reach Gemini within the time limit. Try later.') from None
+        if code == 503:
+            raise ServiceUnavailable('Gemini is currently busy or unavailable (provider HTTP 503). Try again later.') from None
+        raise BadGateway(f'Gemini could not complete this request (provider HTTP {code}). Check model availability and try later.') from None
+    except TimeoutError:
+        raise ServiceUnavailable('Gemini did not respond within 75 seconds. Try later; the earlier request may still have used quota.') from None
+    except (urllib.error.URLError, OSError):
+        raise ServiceUnavailable('Could not connect to Gemini. Check the internet connection and try later.') from None
     except (ValueError, TypeError):
         raise BadGateway('Gemini returned an unreadable response.') from None
     try:
