@@ -75,7 +75,7 @@ export default function AiReviewPage() {
       {busy && <p role="status">Processing your request…</p>}
       {preview && <><p>{preview.pages} pages · {preview.characters.toLocaleString()} extracted characters</p>
         {!!preview.empty_pages.length && <p className="notice">No readable text on pages {preview.empty_pages.join(', ')}. Their images and diagrams are not included.</p>}
-        <div className="pdf-preview" tabIndex="0" aria-label="Extracted PDF text">{preview.sources.map(source => <section key={source.id}><h3>Page {source.id.slice(1)}</h3><p>{source.text}</p></section>)}</div>
+        <div className="pdf-preview" tabIndex="0" aria-label="Extracted PDF text">{preview.sources.map(source => <section key={source.id}><h3>Page {source.id.slice(1)}</h3><pre className="pdf-page-text">{source.text}</pre></section>)}</div>
         <p className="table-note">Only the text above will be sent to Gemini. The original PDF is not uploaded to Gemini. This feature does not save the document or explanation on the server.</p>
         <p className="notice">Google may use free-tier inputs and responses to improve its products. Do not send personal or confidential text on the free tier. <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer">Data-use policy</a></p>
         <label htmlFor="review-language">Explanation language</label><select id="review-language" disabled={busy} value={language} onChange={e => setLanguage(e.target.value)}><option>English</option><option>Roman Urdu</option></select>

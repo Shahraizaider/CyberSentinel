@@ -10,7 +10,7 @@ it does not reconstruct earlier Git history.
 - **Before:** scans accepted CSV only; interpreting a saved record required
   reading SHAP values directly. PDFs could be exported but not reviewed.
 - **After:** JSON flows use the same validation and saved classifier. The React
-  interface can request an Gemini explanation of selected record facts or a
+  interface can request a Gemini explanation of selected record facts or a
   previewed text-PDF report, with explicit consent before sending evidence.
 - **Boundary:** PDFs are summarized as documents. The LLM cannot retrain the
   model, replace predictions, or confirm attacks. Keys stay in private local
@@ -19,7 +19,20 @@ it does not reconstruct earlier Git history.
   responses are simulated in tests. The live key/model access check passed, but
   generation returned provider overload/timeouts. A 75-second timeout and visible
   overload errors now distinguish this failure; requests are not retried automatically.
-  Successful live explanations remain unverified. 95 Python tests pass.
+  At that point, successful live explanations remained unverified. 95 Python
+  tests passed.
+
+### Follow-up — 29 November 2026
+
+- A previous live PDF explanation read flattened table text as seven attacks;
+  the report actually shows five attack predictions and seven benign flows.
+- PDF extraction now retains table column positions and the React preview uses
+  monospaced text to show that alignment. A regression exercises the generated
+  scan report itself.
+- Nine PDF/response tests, 25 React tests and the production build passed. The
+  full Python rerun stalled in this environment. Network restrictions also
+  prevented a live Gemini rerun after the extraction fix, so its interpretation
+  remains to be verified.
 
 ## Step 9 Prepare Vercel hosting — 31 October 2026
 

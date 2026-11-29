@@ -12,6 +12,7 @@ from flask import Flask
 from pypdf import PdfReader, PdfWriter
 from reportlab.pdfgen.canvas import Canvas
 from werkzeug.exceptions import BadGateway
+import reports
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -23,6 +24,15 @@ def pdf_bytes(text='Recorded report: 12 flows. No actual labels are available.')
     out = io.BytesIO(); canvas = Canvas(out)
     canvas.drawString(30, 700, text); canvas.save()
     return out.getvalue()
+
+
+def scan_report_pdf():
+    return reports.scan_pdf({'summary': {'filename': 'benchmark.json', 'input_format': 'json',
+        'created_at': '2026-11-29T00:00:00+00:00', 'run_id': 'test-run',
+        'classifier': 'XGBoost', 'policy': 'Classifier only', 'rows': 12,
+        'counts': {'Attack predicted': 5, 'Review required': 0, 'Benign': 7},
+        'features': 68, 'imputed_cells': 0,
+        'prediction_mix': {'BENIGN': 7, 'PortScan': 4, 'DDoS': 1}}, 'records': []})
 
 
 def answer(sources):
@@ -38,6 +48,18 @@ class PdfAndResponseTests(unittest.TestCase):
         self.assertEqual(result['sources'][0]['id'], 'P1')
         self.assertIn('12 flows', result['sources'][0]['text'])
         self.assertEqual(len(result['sha256']), 64)
+
+    def test_pdf_layout_preserves_table_columns_and_row_values(self):
+        result = ai.extract_pdf(scan_report_pdf())
+        lines = result['sources'][0]['text'].splitlines()
+        header = next(line for line in lines if 'Scanned records' in line)
+        values = next(line for line in lines if 'Attack predictions' not in line and '12' in line)
+        self.assertLess(header.index('Scanned records'), header.index('Attack predictions'))
+        self.assertLess(header.index('Attack predictions'), header.index('Review required'))
+        self.assertLess(header.index('Review required'), header.index('Benign'))
+        self.assertLess(values.index('12'), values.index('5'))
+        self.assertLess(values.index('5'), values.index('0'))
+        self.assertLess(values.index('0'), values.index('7'))
 
     def test_rejects_nonpdf_encrypted_empty_and_limits(self):
         with self.assertRaises(ValueError): ai.extract_pdf(b'not a pdf')
