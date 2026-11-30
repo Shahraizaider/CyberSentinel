@@ -19,6 +19,14 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(result['recall'],1.)
         self.assertAlmostEqual(result['precision'],2/3)
 
+    def test_binary_confusion_counts_follow_actual_rows_and_predicted_columns(self):
+        truth = ['DDoS', 'PortScan', 'BENIGN', 'BENIGN']
+        predicted_attack = np.asarray(['DDoS', 'BENIGN', 'PortScan', 'BENIGN']) != 'BENIGN'
+        result = engine.binary_metrics(truth, predicted_attack)
+        self.assertEqual((result['tp'], result['fn'], result['fp'], result['tn']), (1, 1, 1, 1))
+        self.assertEqual(result['precision'], .5)
+        self.assertEqual(result['recall'], .5)
+
     def test_normalization_and_unsupported_csv(self):
         frame = engine.normalize(pd.DataFrame({' Flow Duration ':[1,2], ' Label ':[' benign ','DDoS']}))
         self.assertEqual(frame.columns.tolist(),['Flow Duration','Label'])

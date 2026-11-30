@@ -94,7 +94,14 @@ def experiment_pdf(bundle,evaluation=None):
                   table([['Class','Precision','Recall','F1','Support']]+[[label,pct(model['report'][label]['precision']),pct(model['report'][label]['recall']),pct(model['report'][label]['f1-score']),int(model['report'][label]['support'])] for label in m['labels']],[165,85,85,85,85]),
                   p(f'{selected} feature importance','CSHeading'),bars([(r['feature'],r['value']) for r in m['importance']]),
                   p('Global model importance is not causal evidence. Use the per-record explanation to inspect an individual decision.'),
-                  p('Confusion matrix','CSHeading')])
+                  PageBreak(),
+                  p('Binary attack vs BENIGN confusion matrix','CSHeading'),
+                  p('Attack is positive (Bot, DDoS or PortScan); BENIGN is negative. Rows are actual; columns are predicted.'),
+                  table([['Actual / predicted','Attack (+)','BENIGN (-)'],
+                         ['Attack (+)',f"{model['tp']} · TP",f"{model['fn']} · FN"],
+                         ['BENIGN (-)',f"{model['fp']} · FP",f"{model['tn']} · TN"]],[169,168,168]),
+                  p(f"Precision {pct(model['precision'])} = TP / (TP + FP); recall {pct(model['recall'])} = TP / (TP + FN)."),
+                  p('Per-class confusion matrix','CSHeading')])
     n=len(m['labels']);width=505/(n+1)
     story.append(table([['Actual / predicted']+m['labels']]+[[label]+model['confusion'][i] for i,label in enumerate(m['labels'])],[width]*(n+1)))
     index=next((r['index'] for r in bundle['records'] if r['prediction']!='BENIGN'),0)

@@ -1,6 +1,7 @@
 # CyberSentinel
 
-**New in Step 10:** [JSON scans and Gemini report review](docs/IMPLEMENTATION-STEP-10.md).
+**Latest in Step 11:** [Binary confusion matrix and precision/recall](docs/IMPLEMENTATION-STEP-11.md).
+Step 10 added [JSON scans and Gemini report review](docs/IMPLEMENTATION-STEP-10.md).
 The React workspace accepts CSV/JSON flows and offers opt-in explanations of
 selected results. AI report review previews text PDFs locally before sending the
 reviewed text to Gemini. Enter your API key on that local page; never put it in

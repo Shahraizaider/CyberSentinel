@@ -5,6 +5,22 @@ still pending. It describes real changes; it is not reconstructed Git history.
 The initial repository import contains the application as a current snapshot;
 it does not reconstruct earlier Git history.
 
+## Step 11 Binary attack confusion matrix — 30 November 2026
+
+- **Before:** the app displayed the four-class confusion matrix. Its actual-row
+  and predicted-column orientation was valid, but it did not show the standard
+  binary Attack-positive / BENIGN-negative TP, FN, FP and TN layout directly.
+- **After:** React, the full dashboard and experiment PDF show a second binary
+  matrix derived from the same model counts. The four-class matrix remains for
+  class-specific errors; labels now distinguish the two views.
+- **Meaning:** precision measures how many predicted attacks were attacks;
+  recall measures how many actual attacks were detected. Attack groups Bot,
+  DDoS and PortScan, while BENIGN is the negative class.
+- **Evidence:** [Step 11](docs/IMPLEMENTATION-STEP-11.md). Tests check matrix
+  orientation and metric counts. Three focused Python tests and 25 React tests
+  passed; the production build and PDF page layout were checked. No training,
+  test rescore or model change.
+
 ## Step 10 JSON input and Gemini explanations — 3 November 2026
 
 - **Before:** scans accepted CSV only; interpreting a saved record required

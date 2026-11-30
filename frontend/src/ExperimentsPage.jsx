@@ -40,13 +40,30 @@ function CvRecord({ record }) {
 
 function ConfusionMatrix({ metrics, name }) {
   const matrix = metrics.confusion_matrix;
-  return <section className="panel" aria-labelledby="matrix-heading"><div className="panel-heading"><h2 id="matrix-heading">Confusion matrix</h2><p>{name} · Rows are actual classes; columns are predictions.</p></div>
+  return <section className="panel" aria-labelledby="matrix-heading"><div className="panel-heading"><h2 id="matrix-heading">Per-class confusion matrix</h2><p>{name} · Rows are actual classes; columns are predictions.</p></div>
     <div className="table-scroll" tabIndex={0} role="region" aria-label="Confusion matrix table"><table className="confusion-table">
       <caption className="sr-only">Validation counts. Diagonal cells are correct classifications.</caption>
       <thead><tr><th scope="col">Actual ↓ / Predicted →</th>{matrix.labels.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
       <tbody>{matrix.counts.map((row, i) => <tr key={matrix.labels[i]}><th scope="row">{matrix.labels[i]}</th>{row.map((value, j) => <td key={j} className={i === j ? 'matrix-correct' : value > 0 ? 'matrix-error' : ''}>{count(value)}</td>)}</tr>)}</tbody>
     </table></div>
-    <p className="table-note">An attack predicted as another attack is a class error, but does not count as a missed binary attack alert.</p>
+    <p className="table-note">An attack predicted as another attack is a class error, but it is still an attack alert in the binary matrix.</p>
+  </section>;
+}
+
+function BinaryConfusionMatrix({ metrics, name }) {
+  const { tp, fn, fp, tn } = metrics.binary_alerts;
+  return <section className="panel" aria-labelledby="binary-matrix-heading">
+    <div className="panel-heading"><h2 id="binary-matrix-heading">Attack vs BENIGN confusion matrix</h2>
+      <p>{name} validation counts · Attack is positive; BENIGN is negative.</p></div>
+    <div className="table-scroll" tabIndex={0} role="region" aria-label="Binary attack confusion matrix table"><table className="confusion-table">
+      <caption className="sr-only">Rows are actual labels and columns are predicted labels. Attack groups Bot, DDoS and PortScan.</caption>
+      <thead><tr><th scope="col">Actual ↓ / Predicted →</th><th scope="col">Attack (+)</th><th scope="col">BENIGN (−)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Attack (+)</th><td className="matrix-correct">{count(tp)} · TP</td><td className="matrix-error">{count(fn)} · FN</td></tr>
+        <tr><th scope="row">BENIGN (−)</th><td className="matrix-error">{count(fp)} · FP</td><td className="matrix-correct">{count(tn)} · TN</td></tr>
+      </tbody>
+    </table></div>
+    <p className="table-note">Attack includes Bot, DDoS and PortScan. Precision = TP ÷ (TP + FP): how many predicted attacks were attacks. Recall = TP ÷ (TP + FN): how many actual attacks were caught.</p>
   </section>;
 }
 
@@ -84,6 +101,7 @@ function ValidationRecord({ record }) {
       </table></div>
       <p className="table-note minority-note">Bot has only {count(counts.Bot)} validation records. {name}'s Bot precision is {percent(metrics.per_class.Bot.precision)}; overall accuracy alone hides this class's errors. This small sample does not establish performance on new traffic.</p>
     </section>
+    <BinaryConfusionMatrix metrics={metrics} name={name} />
     <ConfusionMatrix metrics={metrics} name={name} />
   </>;
 }
